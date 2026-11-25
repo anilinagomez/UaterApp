@@ -1,0 +1,166 @@
+/* One pill system. Reference: the Explore screen.
+   Small 28 (status, selected date, source and date, metadata) | Medium 36 (filters, compact dropdown chips)
+   Large 44 (segmented controls, full-width selectors). 2px borders, full radius, 14px semibold.
+   Pills hug their content except segmented controls and full-width selectors. Visible size is never inflated to reach the
+   44px touch target: interactive pills get an invisible hit area instead. Loaded last so it is the single source of truth. */
+
+/* ---------- Small pill: 28 ---------- */
+.x-chip:not(.pj-fchip):not(.x-river-btn):not(.ex-chip),
+.x-badge, .pj-chip, .rd-status, .ds-status, .status-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--pill-sm); padding: 1px 12px; box-sizing: border-box;
+  border-width: var(--pill-border); border-style: solid; border-radius: var(--radius-pill);
+  font: var(--pill-font); letter-spacing: 0; text-transform: none; width: auto; height: auto;
+}
+.x-chip:not(.pj-fchip):not(.x-river-btn):not(.ex-chip) { border-color: var(--ink); }
+.x-chip-quiet { border-width: var(--pill-border); font-weight: 600; }
+.x-chip-ok { border-color: var(--success) !important; }
+.x-chip-warn { border-color: var(--warning) !important; }
+.ds-status { padding: 1px var(--pill-pad); border-color: transparent; }
+.status-chip { margin-top: 8px; padding: 1px var(--pill-pad); border: var(--pill-border) solid transparent; }
+/* .ds-source (Source Metadata Pill) is defined in data-source.css: one line, 36 px */
+.ds-source { border: var(--pill-border) solid var(--ink); }
+.rd-status { padding: 1px 12px; }
+.td-head .rd-status { padding: 0; border: 0; min-height: 0; font-size: 13px; }
+
+/* ---------- Medium pill: 36 (filters, compact dropdown chips) ---------- */
+.pj-fchip, .ds-chip, .x-chip.x-river-btn, .ex-chip, .td-chip, .td .x-chip-line .x-btn,
+:not(.ex-tabs) > .x-modes button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--pill-md); height: var(--pill-md); padding: 0 var(--pill-pad); box-sizing: border-box;
+  border-width: var(--pill-border); border-radius: var(--radius-pill); font: var(--pill-font);
+}
+/* invisible hit area: 36 visible, 44 interactive */
+.pj-fchip::after, .ds-chip::after, .x-chip.x-river-btn::after, .ex-chip::after, .td-chip::after, .td .x-chip-line .x-btn::after,
+:not(.ex-tabs) > .x-modes button::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; bottom: -2px; }
+
+/* ---------- Large: 44 segmented controls ---------- */
+.ch-seg, .ds-toggle, .x-viewtoggle { position: relative; border: 0; border-radius: var(--radius-pill); overflow: hidden; }
+.ch-seg::before, .ds-toggle::before, .x-viewtoggle::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border: var(--pill-border) solid var(--ink); border-radius: var(--radius-pill); }
+.ch-seg button, .ds-toggle button, .x-viewtoggle button { min-height: var(--pill-lg); height: var(--pill-lg); padding: 0 var(--pill-pad); font: 600 15px/20px "Figtree", sans-serif; }
+.ex-bar .x-viewtoggle button { padding: 0 13px; }
+
+/* ---------- Large: 44 full-width selectors ---------- */
+.x-period-btn, .ch-period-btn { min-height: var(--pill-lg); height: auto; padding-top: 0; padding-bottom: 0; border-width: var(--pill-border); border-radius: var(--radius-pill); }
+.ch-period-btn { padding-left: var(--pill-pad); padding-right: 44px; }
+.x-period-btn { padding-left: var(--pill-pad); padding-right: var(--pill-pad); font-size: 15px; font-weight: 600; }
+
+/* =====================================================================
+   Comfort pass: compact size, generous internal room. Reference: Explore.
+   Content-hugging auto layout everywhere; icon and label centred as one group;
+   at least ~12px between the content and the stroke.
+   ===================================================================== */
+.ex-tabs .x-modes button, .ex-select, .ex-bar .x-viewtoggle button, .ex-pill-btn, .ch-seg button, .ds-toggle button,
+.pj-fchip, .ds-chip, .x-chip.x-river-btn, .ex-chip, .td-chip, .x-period-btn { white-space: nowrap; }
+.ex-tabs .x-modes button svg, .ex-select svg, .ex-bar .x-viewtoggle button svg, .ex-pill-btn svg { display: block; flex: none; }
+
+/* Explore category tabs: 44 high, content width, one navigation family */
+.ex-tabs .x-modes { gap: 8px; }
+.ex-tabs .x-modes button { flex: 1 1 auto; min-width: 0; height: 44px; min-height: 44px; padding: 0 12px; gap: 6px; font: 600 15px/20px "Figtree", sans-serif; justify-content: center; }
+.ex-tabs .x-modes button::after { display: none; }
+.ex-tablabel { display: inline-flex; align-items: center; gap: 6px; }
+.ex-tablabel svg { width: 16px; height: 16px; }
+@media (max-width: 399px) {
+  .ex-tabs .x-modes { gap: 6px; }
+  .ex-tabs .x-modes button { padding: 0 10px; font-size: 14px; }
+  .ex-tablabel { gap: 5px; }
+  .ex-tablabel svg { width: 14px; height: 14px; }
+}
+
+/* Dropdown pill (All conditions): icon, label and chevron read as one centred group */
+.ex-select { height: 44px; min-height: 44px; padding: 0 16px; gap: 8px; font: 600 15px/20px "Figtree", sans-serif; }
+.ex-select svg:last-child { margin-left: 2px; } /* 10px before the chevron */
+.ex-select svg { width: 16px; height: 16px; flex: 0 0 16px; }
+
+/* Map | List: 44 high, ~84 wide per side */
+.ex-bar .x-viewtoggle button { min-width: 84px; padding: 0 14px; gap: 7px; font: 600 15px/20px "Figtree", sans-serif; justify-content: center; }
+.ex-bar .x-viewtoggle button svg { width: 18px; height: 18px; }
+
+/* Legend and Prototype: 40 visible, 44 target, 14px side padding */
+.ex-pill-btn { height: 40px; min-height: 40px; padding: 0 14px; gap: 6px; font: 600 14px/20px "Figtree", sans-serif; justify-content: center; }
+.ex-pill-btn::after { top: -2px; bottom: -2px; }
+
+/* Circular controls: one diameter (44), one stroke, one icon size (20) */
+.ex-fbtn::before, .ex-map .x-map-controls button::before, .ex-bar .x-circle::before { inset: 0; border-width: 2px; }
+.ex-fbtn svg, .ex-map .x-map-controls button svg, .ex-bar .x-circle svg { width: 20px; height: 20px; display: block; }
+.ex-map .x-map-controls { gap: 8px; }
+
+/* Segmented controls elsewhere: widths follow the labels, nothing wraps or squeezes */
+.ch-seg { grid-template-columns: minmax(max-content, 1.45fr) minmax(max-content, 1fr); }
+.ch-seg button, .ds-toggle button { padding: 0 14px; gap: 7px; white-space: nowrap; justify-content: center; text-align: center; }
+.ch-seg button { min-width: 0; }
+
+/* Full-width selectors: label left, chevron right, 10px between */
+.x-period-btn { gap: 10px; }
+
+/* =====================================================================
+   Button system: one alignment rule for every control.
+   Icon + label are one centred group (inline-flex, gap), icons never sit on the text baseline,
+   and state changes (selected, pressed, active) only touch colour, fill and stroke, never spacing or weight.
+   ===================================================================== */
+.x-btn, .ds-btn, .primary-button, .secondary-button, .x-circle, .ds-chip, .pj-fchip, .ex-select, .ex-pill-btn, .ex-fbtn,
+.x-modes button, .ch-seg button, .ds-toggle button, .x-viewtoggle button, .x-period-btn, .td-link {
+  display: inline-flex; align-items: center; box-sizing: border-box;
+}
+.x-btn, .ds-btn, .primary-button, .secondary-button, .ds-chip, .pj-fchip, .x-modes button, .ch-seg button, .ds-toggle button, .x-viewtoggle button { justify-content: center; text-align: center; gap: 8px; }
+.x-btn svg, .ds-btn svg, .primary-button svg, .secondary-button svg, .x-circle svg, .ds-chip svg, .pj-fchip svg, .x-modes button svg,
+.ch-seg button svg, .ds-toggle button svg, .x-viewtoggle button svg, .x-period-btn svg, .td-link svg, .ds-nav button > svg { display: block; flex: none; }
+.primary-button { display: flex; }
+.secondary-button { display: flex; padding: 6px 14px; } /* label or icon + label never closer than 14px to the stroke */
+.x-circle { display: grid; place-items: center; }
+.x-circle svg { width: 20px; height: 20px; } /* one icon size for every circular button: back, close, help, filter, map controls */
+
+/* Bottom navigation: same icon frame, one shared label baseline, no weight change on the active item */
+.ds-nav button { justify-content: flex-end; padding: 0 0 9px; font-weight: 700; } /* 9px keeps the icon and label where they were */
+.ds-nav button.active span:last-child { font-weight: 700; }
+/* the raised Contribute disc is out of flow, so its label uses the same padding and lands on the same baseline */
+.ds-nav button > svg { width: 24px; height: 24px; }
+
+/* =====================================================================
+   Condition colours. Only condition-specific controls carry them (compare options, condition selectors and options).
+   Selected: filled with the condition colour. Unselected: neutral fill, condition-colour border, dark text.
+   Generic controls (Back, Download CSV, navigation, generic dropdowns) keep their normal styling.
+   ===================================================================== */
+[data-cond="river"] { --c: var(--cond-river); --on: var(--on-cond-river); }
+[data-cond="rain"] { --c: var(--cond-rain); --on: var(--on-cond-rain); }
+[data-cond="ground"] { --c: var(--cond-ground); --on: var(--on-cond-ground); }
+[data-cond="demand"] { --c: var(--cond-demand); --on: var(--on-cond-demand); }
+[data-cond="quality"] { --c: var(--cond-quality); --on: var(--on-cond-quality); }
+.pj-fchip[data-cond], .ex-select[data-cond], .ex-option[data-cond] { border-color: var(--c); }
+.pj-fchip[data-cond] { background: var(--card); color: var(--teal); }
+.pj-fchip[data-cond][aria-pressed="true"] { background: var(--c); color: var(--on); border-color: var(--c); }
+.ex-option.on[data-cond] { background: var(--c); color: var(--on); }
+.ex-option.on[data-cond] svg { color: var(--on); }
+.ex-select[data-cond] svg:first-child { color: var(--c); }
+
+/* =====================================================================
+   Explore proportions, applied app-wide. One 16px content margin (24px would not fit three labelled tabs on a 360px phone),
+   spacing steps 4 / 8 / 12 / 16 / 24 / 32, controls 32 / 40 / 44, buttons 48.
+   ===================================================================== */
+/* Tabs: one family, 44 high, icon + label centred as a group, symmetrical padding */
+@media (min-width: 400px) { .ex-tabs .x-modes button { padding: 0 14px; } }
+.ex-tabs .x-modes { width: 100%; }
+.ex-tabs .x-modes button { flex: 1 1 auto; }
+
+/* Helper text sits 12px under the tabs and 12px above the selector */
+.ex-hint { margin: 0; padding-top: 4px; }
+.ex-tabs { margin-bottom: 0; }
+
+/* Selector row: selector left, status right, both centred on one line; the status wraps below before the selector squeezes */
+.ex-chiprow { flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 8px; }
+.ex-select { flex: 0 0 auto; max-width: 100%; }
+.ex-today { flex: 1 1 auto; padding: 0 0 0 12px; line-height: 20px; }
+
+/* Right-hand map controls: one axis, one diameter, even 10px rhythm */
+.ex-map .x-map-controls { gap: 10px; align-items: center; }
+.ex-map .x-map-controls button { margin: 0; }
+
+/* Legend and Prototype: same height, same gap */
+.ex-corner-row { gap: 8px; align-items: center; }
+
+/* Primary and secondary buttons: 48 high, 16px semibold label */
+.x-btn, .ds-btn { font-size: 16px; font-weight: 700; }
+
+/* Contribute: slightly smaller disc, still the largest item in the bar, still centred with a 52 px target */
+.ds-disc { width:52px; height:52px; margin-left:-26px; top:-16px; }
+.ds-disc svg { width:26px; height:26px; }

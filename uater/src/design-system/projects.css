@@ -1,0 +1,14 @@
+.pj-marker { display:grid; place-items:center; width:44px; height:44px; }
+.pj-marker svg { overflow:visible; }
+.pj-chip { display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border:2px solid var(--c, var(--ink)); border-radius:14px; background:var(--card); color:var(--teal); font:700 13px/18px "Figtree",sans-serif; }
+.pj-chip svg { color:var(--c, var(--ink)); }
+.pj-status { --c:var(--ink); }
+.pj-status-completed { background:#dff0e6; color:var(--success); border-color:var(--success); }
+.pj-status-ongoing, .pj-status-active { background:#dceef8; color:var(--river); border-color:var(--river); }
+.pj-status-unknown { background:transparent; border-style:dashed; color:var(--teal-soft); }
+.pj-scope { margin:0; font:600 14px/20px "Figtree",sans-serif; color:var(--teal-soft); }
+.pj-card { display:flex; flex-direction:column; gap:8px; padding:16px; border:var(--stroke-w) solid var(--ink); border-radius:var(--radius-lg); background:var(--card); }
+.pj-card h3 { font:800 18px/24px "Rubik",sans-serif; color:var(--teal); margin:0; }
+.pj-chips { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
+.pj-summary { margin:0; font:500 15px/22px "Figtree",sans-serif; color:var(--ink); }
+.pj-link { align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:6px; font:800 15px/20px "Figtree",sans-serif; color:var(--river); }

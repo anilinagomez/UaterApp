@@ -1,0 +1,51 @@
+/* Components. Inside strokes of --stroke-w in ink, no shadows. */
+.ds-btn { min-height: 48px; padding: 14px 22px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); border: var(--stroke-w) solid var(--ink); border-radius: var(--radius-md); font: 800 17px/20px "Figtree", sans-serif; text-align: center; transition: transform 120ms ease, background 120ms ease; }
+.ds-btn:active:not(:disabled) { transform: translateY(2px); }
+.ds-btn:disabled { opacity: 0.5; cursor: not-allowed; border-style: dashed; }
+.ds-btn-primary { background: var(--rain); color: #fff; }
+.ds-btn-warm { background: var(--ochre); color: var(--ink); }
+.ds-btn-quiet { background: var(--card); color: var(--teal); }
+.ds-chip { min-height: 44px; padding: 10px 18px; display: inline-flex; align-items: center; border: var(--stroke-w) solid var(--ink); border-radius: var(--radius-pill); background: var(--card); color: var(--teal); font: 700 16px/24px "Figtree", sans-serif; }
+.ds-chip.selected, .ds-chip[aria-pressed="true"], .ds-chip[aria-selected="true"] { background: var(--river); color: #fff; }
+.ds-toggle { display: inline-grid; grid-template-columns: 1fr 1fr; border: var(--stroke-w) solid var(--ink); border-radius: var(--radius-pill); background: var(--card); overflow: hidden; }
+.ds-toggle button { min-height: 44px; padding: 12px 26px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--teal); font: 800 17px/20px "Figtree", sans-serif; }
+.ds-toggle button[aria-pressed="true"] { background: var(--river); color: #fff; }
+.ds-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: var(--stroke-w) solid var(--ink); border-radius: var(--radius-lg); background: var(--card); }
+.ds-percent { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ds-percent-word { font: 700 16px/24px "Figtree", sans-serif; color: var(--ink); }
+.ds-marker { width: 40px; height: 40px; display: grid; place-items: center; }
+.ds-grain { position: fixed; z-index: 9999; inset: 0; background: url("../assets/grain.png") 0 0 / 240px 240px; mix-blend-mode: overlay; opacity: 0.75; pointer-events: none; }
+/* Bottom navigation: card fill, top stroke only, five evenly spaced items. */
+.ds-nav { position: relative; z-index: 9; box-sizing: border-box; flex: 0 0 var(--nav-height, 80px); width: 100%; height: var(--nav-height, 80px); min-height: var(--nav-height, 80px); max-height: var(--nav-height, 80px); display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 58px; align-content: start; padding: 6px var(--space-2) 0; overflow: visible; border-top: var(--stroke-w) solid var(--ink); background: var(--card); }
+.ds-nav button { position: relative; height: 58px; min-width: 44px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; color: var(--ink); font: 600 12px/14px "Figtree", sans-serif; }
+.ds-nav button span:last-child { color: var(--teal); }
+/* Current location: river-blue icon and label, bolder label, and a small pill directly above the icon.
+   Same box in every state, so nothing shifts. Yellow stays reserved for the Contribute action. */
+.ds-nav button.active { color: var(--river); }
+.ds-nav button.active span:last-child { color: var(--river); font-weight: 800; }
+.ds-nav button.active::before { position: absolute; top: 0; left: 50%; width: 32px; height: 4px; margin-left: -16px; border-radius: 4px; background: var(--river); content: ""; }
+.ds-nav button.central.active::before { content: none; }
+.ds-nav button.central.active .ds-disc { outline: 3px solid var(--river); outline-offset: 3px; }
+.ds-nav button.central .ds-disc { color: var(--ink); }
+.ds-nav button.central { justify-content: flex-end; }
+.ds-disc { position: absolute; top: -18px; left: 50%; width: 56px; height: 56px; margin-left: -28px; display: grid; place-items: center; border: var(--stroke-w) solid var(--ink); border-radius: 50%; background: var(--ochre); color: var(--ink); transition: transform 120ms ease; }
+.ds-nav button.central:active .ds-disc { transform: translateY(2px); }
+
+/* Status: colour never stands alone, the label always carries the meaning. */
+.ds-status { display: inline-flex; align-items: center; color: #fff; }
+.ds-status-below { background-color: var(--warning); }
+.ds-status-typical { background-color: var(--success); }
+
+/* Pressed feedback: every tappable control moves down 2px, like the buttons. */
+.ds-chip:active:not(:disabled),
+.ds-toggle button:active:not(:disabled),
+.ds-nav button:not(.central):active,
+.wc-head:active,
+.wc-body button:active,
+.wj-today:active,
+.x-chip.x-river-btn:active,
+.onb-card:active,
+.rs-row:active,
+.wjs-chip:active,
+.wjs-btn:active { transform: translateY(2px); }
+.ds-chip, .ds-toggle button, .wc-head, .wc-body button, .wj-today, .onb-card, .rs-row, .wjs-chip, .wjs-btn { transition: transform 80ms ease-out; }
