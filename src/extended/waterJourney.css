@@ -1,5 +1,5 @@
 /* Water Journey: painting as interface. Tokens: light / dark. */
-.wjs, .wjs-why { --wj-bg:#EAF0F4; --wj-card:#E8F7FF; --wj-ink:#123F4A; --wj-text:#123F4A; --wj-muted:#3F5D69; --wj-accent:#2B6AA8; --wj-sel:#123F4A; --wj-sel-text:#fff; --wj-chip:#fff; --wj-veil:#EAF0F4; }
+.wjs, .wjs-why { --wj-bg:#EAF0F4; --wj-card:#FFFFFF; --wj-ink:#214E73; --wj-text:#214E73; --wj-muted:#607585; --wj-accent:#214E73; --wj-sel:#214E73; --wj-sel-text:#fff; --wj-chip:#fff; --wj-veil:#EAF0F4; }
 .wjs.wj-dark, .wj-dark .wjs-why { --wj-bg:#0E1B22; --wj-card:#15303B; --wj-ink:#CFE6F5; --wj-text:#E6F1F5; --wj-muted:#A9C2CE; --wj-accent:#7FB4DA; --wj-sel:#CFE6F5; --wj-sel-text:#0E1B22; --wj-chip:#1D3C49; --wj-veil:#0E1B22; }
 .wjs { width:100%; max-width:430px; margin:0 auto; background:var(--wj-bg); border-radius:22px; overflow:hidden; padding-bottom:16px; display:flex; flex-direction:column; }
 .wjs-scene { position:relative; width:100%; aspect-ratio:941 / 1300; overflow:hidden; }

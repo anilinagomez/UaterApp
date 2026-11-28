@@ -1,0 +1,87 @@
+/* Refinement pass (audit P0): outline is for things you press, tone is for things you read.
+   Loaded last. Does not touch Water Journey, onboarding, or any data. */
+
+/* A3: one radius family. Cards 16, sheets and glass cards 24, inner elements 10; pills stay round. */
+.x-progress li { border-radius: var(--radius-sm); }
+.toast { border-radius: var(--radius-pill); }
+
+/* A4: type roles. Weight 800 is kept for the primary value and the active tab; labels and headings use 700. */
+.x-eyebrow, .ch-takeaway-title, .td-source h2 { font-weight: 700; }
+.ch-metric b { font-weight: 700; }
+
+/* Today is an approved screen: no refinement rules apply to it (see docs/TYPOGRAPHY.md). */
+
+/* A2: informational blocks on Technical Details read as text on a divider, not as boxes. */
+.td .ch-summary, .td .ch-takeaway, .td .td-source { background: none; }
+.td .rl, .td .lf { border-width: 1.5px; border-color: rgb(33 78 115 / 35%); }
+
+/* ---- Technical Details: results that scale with the number of series, and a sticky period bar that does not collide with content ---- */
+/* Value cards share the row when they fit (3 x 96 px fits a 360 px phone) and wrap as a group when they do not; labels wrap instead of truncating. */
+.ch-metrics { flex-wrap: wrap; }
+.ch-metrics > .ch-metric { flex: 1 1 96px; min-width: 96px; }
+.ch-metric span { overflow-wrap: anywhere; }
+/* The compact period bar gets a near-solid backdrop that also covers the status-bar area, so scrolling titles and chart controls never show through it. */
+.x-period-sticky button::before { top: calc(-1 * (var(--safe-top) + 2px)); left: -16px; right: -16px; bottom: -12px; border-radius: 0 0 var(--radius-md) var(--radius-md); background: rgb(244 247 249 / 95%); }
+
+/* ---- Technical Details: values above the chart, compact grouped controls, shorter charts ---- */
+.td .ch-card svg { min-height: 0; }
+.td .ch-shell { gap: 12px; }
+.td .ch-main { gap: 12px; }
+.td .ch-header { gap: 8px; }
+.ch-title-row { display: flex; align-items: center; gap: 4px; }
+.ch-info { position: relative; flex: none; width: 44px; height: 44px; margin: -10px 0; display: grid; place-items: center; color: var(--teal-soft); }
+.ch-info svg { display: block; width: 18px; height: 18px; }
+.ch-info[aria-expanded="true"] { color: var(--teal); }
+/* Period selector, scale mode and condition chips read as one control group */
+.td-tied + .ch-shell { margin-top: calc(-1 * var(--space-2)); }
+.td-tied p:empty { display: none; }
+.td .ch-shell > .cmp-with, .td .cmp-with { gap: 4px; }
+
+/* Mode control with its info button on the same row; the note opens beneath it */
+.ch-modes { display:flex; align-items:center; flex-wrap:wrap; gap:0 4px; }
+.ch-modes .ch-seg { flex:1 1 auto; min-width:max-content; width:auto; }
+.ch-modes .ch-info { margin:0; }
+.ch-modes .ch-sub { flex:1 0 100%; margin-top:4px; }
+
+/* Compare with: a secondary control under the chart, lighter than the main reading */
+.cmp-with { margin-top: 4px; padding-top: 12px; border-top: 1.5px solid rgb(33 78 115 / 14%); }
+.cmp-with .x-eyebrow { font-size: 13px; line-height: 18px; color: var(--teal-soft); }
+
+/* ---- R2: pacing on Technical Details. Two moments of emphasis (values, takeaway); everything after steps down. ---- */
+.td .ch-takeaway-title { font-size: 14px; line-height: 20px; letter-spacing: .01em; color: var(--teal-soft); }
+.td .ch-takeaway-main { font: 600 20px/28px "Figtree", sans-serif; color: var(--ink); }
+.td .x-block p, .td .x-block li { font-size: 15px; line-height: 22px; color: var(--teal-soft); }
+.td .x-block h2, .td .sc h2 { font-size: 18px; line-height: 24px; }
+
+/* ---- R4 and R6: motion that explains a change. Short, one-shot, and off when the user prefers reduced motion. ---- */
+@keyframes ch-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ch-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes ch-fade { from { opacity: 0; } to { opacity: 1; } }
+.ch-card:not(.ch-loading) > svg { animation: ch-reveal 360ms ease-out; }   /* new period: the data wipes in once */
+.ch-metric { animation: ch-in 220ms ease-out; }                            /* a new series' value card arrives; existing cards do not re-animate */
+.ch-series-in { animation: ch-fade 300ms ease-out; }                       /* a new series fades in */
+@media (prefers-reduced-motion: reduce) {
+  .ch-card:not(.ch-loading) > svg, .ch-metric, .ch-series-in { animation: none; }
+}
+
+/* Condition chain: three condition-colored marks, one row; wraps instead of squeezing */
+.cc { display:flex; flex-direction:column; gap:8px; }
+.cc .x-eyebrow { margin:0; font-size:13px; line-height:18px; color:var(--teal-soft); }
+.cc-row { display:flex; flex-wrap:wrap; align-items:stretch; gap:4px 0; }
+.cc-item { display:flex; align-items:center; flex:1 1 96px; min-width:0; }
+.cc-arrow { flex:none; width:20px; text-align:center; color:var(--teal-soft); font:700 16px/20px "Figtree",sans-serif; }
+.cc-mark { flex:1; min-width:0; min-height:56px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0; padding:6px 10px; border:2px solid var(--c, var(--ink)); border-radius:var(--radius-sm); background:var(--card); color:var(--teal); text-align:left; }
+.cc-mark span { font:600 13px/18px "Figtree",sans-serif; color:var(--teal-soft); }
+.cc-mark b { font:700 15px/20px "Figtree",sans-serif; }
+.cc-mark small { font:500 12px/16px "Figtree",sans-serif; color:var(--teal-soft); }
+.cc-mark[aria-current="true"] { background:var(--c); border-color:var(--c); }
+.cc-mark[aria-current="true"] span, .cc-mark[aria-current="true"] b, .cc-mark[aria-current="true"] small { color:var(--on); }
+.cc-mark:disabled { opacity:1; cursor:default; }
+.cc-mark:active:not(:disabled) { transform:translateY(2px); }
+
+/* Full-width mode control: two equal, centred segments; the unit sits beside each value */
+.ch-modes { display:block; }
+.ch-modes .ch-seg { width:100%; min-width:0; grid-template-columns:minmax(max-content,1fr) minmax(max-content,1fr); }
+.ch-modes .ch-seg button { justify-content:center; text-align:center; }
+.ch-value-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 4px; }
+.ch-value-line small { font:600 13px/18px var(--font-ui, "Figtree", sans-serif); color:var(--teal-soft); }

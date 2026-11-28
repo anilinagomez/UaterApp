@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Disclosure, Header, Icon, Screen, useStore } from "./core";
 import { PeriodMenu } from "./PeriodControl";
 import { GW_LAST_OBS, aggregationFor, aggregationLabel, buildPoints, fmtDate, gwPoints, periodFor, periodLabel, rangeText } from "./period";
-import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SampleNotice, SegmentedControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalMarker, TYPICAL_GUTTER, linePts, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
+import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SampleNotice, SegmentedControl, ModeControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalMarker, PlotHeader, COND_TEXT, TYPICAL_GUTTER, GUTTER_L, GUTTER_R, GUTTER_R_DUAL, linePts, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
 
 type Mode = "norm" | "actual";
 type Row = { label: string; axis: string; from: string; to: string; river: number; riverCfs: number; depth: number | null; typicalDepth: number; lo: number; hi: number; cond: number | null };
@@ -26,7 +26,7 @@ function Plot({ data, mode, idx, setIdx, loading }: { data: Row[]; mode: Mode; i
   const N = data.length;
   const norm = mode === "norm";
   const narrow = w < 360;
-  const H = 342, L = TYPICAL_GUTTER, R = norm ? 22 : 54, T = 56, B = 38;
+  const H = 292, L = norm ? TYPICAL_GUTTER : GUTTER_L, R = norm ? GUTTER_R : GUTTER_R_DUAL, T = 56, B = 38;
   const plotW = w - L - R, plotH = H - T - B;
   const x = (i: number) => L + (i / Math.max(1, N - 1)) * plotW;
   const yN = (v: number) => T + (1 - v / 140) * plotH;
@@ -55,29 +55,27 @@ function Plot({ data, mode, idx, setIdx, loading }: { data: Row[]; mode: Mode; i
           {norm ? (
             <text x={L} y={16} fontSize="14" fontWeight="800" fill="var(--teal)">Percent of typical</text>
           ) : (<>
-            <text x={L} y={16} fontSize="14" fontWeight="800" fill="var(--teal)">River flow</text>
-            <text x={L} y={33} fontSize="12" fontWeight="600" fill={ct.axis}>{narrow ? "cfs" : "Cubic feet per second (cfs)"}</text>
-            <text x={w - R} y={16} textAnchor="end" fontSize="14" fontWeight="800" fill="#8E4A2A">Groundwater depth</text>
-            <text x={w - R} y={33} textAnchor="end" fontSize="12" fontWeight="600" fill="#8E4A2A">{narrow ? "ft" : "ft below ground"}</text>
+            <PlotHeader x={0} y={16} names={[{ name: "River flow", color: COND_TEXT.river }]} unit="cfs" />
+            <PlotHeader x={w - R} y={16} anchor="end" names={[{ name: "Groundwater", color: COND_TEXT.ground }]} unit="ft" />
           </>)}
         </g>
         <ChartGrid ticks={leftTicks} y={yRiver} x1={L} x2={w - R} />
-        <YAxisLabels id="Y axis / left" edge={0} ticks={leftTicks} y={yRiver} x={L} fmt={(v) => `${v}${norm ? "%" : ""}`} />
-        {!norm && <YAxisLabels id="Y axis / Groundwater depth / right" side="right" ticks={dTicks} y={yD} x={w - R} color="#8E4A2A" />}
+        <YAxisLabels color={norm ? undefined : COND_TEXT.river} id="Y axis / left" edge={0} ticks={leftTicks} y={yRiver} x={L} fmt={(v) => `${v}${norm ? "%" : ""}`} />
+        {!norm && <YAxisLabels id="Y axis / Groundwater depth / right" side="right" ticks={dTicks} y={yD} x={w - R} color="var(--text-ground)" />}
         {!norm && (<>
-          <text x={w - R - 4} y={T + 14} textAnchor="end" fontSize="11" fontWeight="800" fill="#8E4A2A" stroke={ct.surface} strokeWidth="3" paintOrder="stroke">↑ Shallower</text>
-          <text x={w - R - 4} y={T + plotH - 6} textAnchor="end" fontSize="11" fontWeight="800" fill="#8E4A2A" stroke={ct.surface} strokeWidth="3" paintOrder="stroke">↓ Deeper</text>
+          <text x={w - R - 4} y={T + 14} textAnchor="end" fontSize="11" fontWeight="800" fill="var(--text-ground)" stroke={ct.surface} strokeWidth="3" paintOrder="stroke">↑ Shallower</text>
+          <text x={w - R - 4} y={T + plotH - 6} textAnchor="end" fontSize="11" fontWeight="800" fill="var(--text-ground)" stroke={ct.surface} strokeWidth="3" paintOrder="stroke">↓ Deeper</text>
         </>)}
         {norm && <path d={`M${L} ${yN(100)}H${w - R}`} stroke={ct.reference} strokeWidth={ct.referenceLine} strokeDasharray="6 5" />}
         <path d={gapPath(riverVals, x, yRiver)} fill="none" stroke={ct.primary} strokeWidth={ct.linePrimary} strokeLinejoin="round" strokeLinecap="round" />
         <path d={gapPath(gwVals, x, yGw)} fill="none" stroke={ct.groundwater} strokeWidth={ct.lineSecondary} strokeLinejoin="round" strokeLinecap="round" />
         {norm && <TypicalMarker y={yN(100)} L={L} />}
         <SeriesLabel x={w - R - 2} y={yRiver(riverVals[N - 1]) - 9} color={ct.primary}>River flow</SeriesLabel>
-        {gwVals[lastGwIdx] !== null && <SeriesLabel x={Math.min(x(lastGwIdx) + 6, w - R - 4)} y={yGw(gwVals[lastGwIdx] as number) + 18} anchor={x(lastGwIdx) > w * 0.6 ? "end" : "start"} color="#8E4A2A">{norm ? "Groundwater condition" : "Groundwater depth"}</SeriesLabel>}
+        {gwVals[lastGwIdx] !== null && <SeriesLabel x={Math.min(x(lastGwIdx) + 6, w - R - 4)} y={yGw(gwVals[lastGwIdx] as number) + 18} anchor={x(lastGwIdx) > w * 0.6 ? "end" : "start"} color="var(--text-ground)">{norm ? "Groundwater condition" : "Groundwater depth"}</SeriesLabel>}
         <XAxisLabels center idxs={xTickIndexes(N)} x={x} y={T + plotH + 18} last={N - 1} labels={(i) => data[i].axis} hide={(px0) => !!a && Math.abs(px0 - px) < 46} />
         {a && (
           <g id="Selected date">
-            <DateCursor x={px} top={T} bottom={T + plotH} chip={{ label: a.axis }} bounds={[0, w]} />
+            <DateCursor x={px} top={T} bottom={T + plotH} chip={{ label: a.axis }} bounds={[L, w - Math.max(0, R - GUTTER_R)]} />
             <SelectedMarker cx={px} cy={yRiver(riverVals[idx!])} color={ct.primary} />
             {gwVals[idx!] !== null && <SelectedMarker shape="diamond" cx={px} cy={yGw(gwVals[idx!] as number)} color={ct.groundwater} />}
           </g>
@@ -146,13 +144,13 @@ export function GwRiver() {
     <Screen><div className="td">
       <Header title="Groundwater & river flow" onBack />
       
-      <ChartShell context="dual" subtitle="Compared over the same period" period={period}
-        controls={<SegmentedControl label="Scale" value={mode} onChange={setMode} options={[{ id: "norm", label: "Compared with typical" }, { id: "actual", label: "Actual values" }]} />}
+      <ChartShell context="dual" period={period} scaleNote="Compared over the same period"
+        controls={<ModeControl value={mode} onChange={setMode} />}
         plot={<>
           <Plot data={data} mode={mode} idx={idx ?? data.map((d) => d.cond !== null).lastIndexOf(true)} setIdx={setIdx} loading={s.periodLoading} />
           <p className="x-sr" aria-live="polite">{sel.label}: river flow {sel.riverCfs} cubic feet per second, {sel.river}% of typical; groundwater {sel.depth === null ? "no observation" : `${sel.depth} feet below ground, condition ${Math.round(sel.cond!)}% of typical`}.</p>
         </>}
-        summary={<SelectedSummary date={sel.from === sel.to ? fmtDate(sel.from) : sel.label}
+        summary={<SelectedSummary reserveNote={40} date={sel.from === sel.to ? fmtDate(sel.from) : sel.label}
           items={norm
             ? [{ label: "River flow", value: `${Math.round(sel.river)}%`, unit: "of typical", tone: "primary" }, { label: "Groundwater condition", value: sel.cond === null ? "No observation" : `${Math.round(sel.cond)}%`, unit: "of typical", tone: "earth", missing: sel.cond === null }]
             : [{ label: "River flow", value: sel.riverCfs.toFixed(1), unit: "cfs", tone: "primary" }, { label: "Groundwater depth", value: sel.depth === null ? "No observation" : sel.depth.toFixed(1), unit: "ft below ground", tone: "earth", missing: sel.depth === null }]}

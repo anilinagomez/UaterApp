@@ -1,0 +1,34 @@
+/* Uater typography and graphic vocabulary.
+   Two families only: Rubik is the brand and number voice (titles, values); Figtree is the interface voice (labels, body, controls).
+   Reusable styles are the .t-* classes; use them on new screens instead of ad hoc font declarations. */
+:root { --font-brand: "Rubik", sans-serif; --font-ui: "Figtree", sans-serif; }
+.t-display { font: 700 34px/38px var(--font-brand); letter-spacing: -.01em; }
+.t-title   { font: 700 28px/32px var(--font-brand); letter-spacing: -.01em; }
+.t-section { font: 700 20px/26px var(--font-brand); letter-spacing: -.005em; }
+.t-label   { font: 600 15px/20px var(--font-ui); }
+.t-body    { font: 400 16px/24px var(--font-ui); }
+.t-support { font: 500 13px/18px var(--font-ui); color: var(--teal-soft); }
+.t-value   { font: 700 26px/30px var(--font-brand); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.t-value-xl{ font: 800 52px/54px var(--font-brand); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.t-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* Tabular numerals wherever numbers change or are compared */
+.ch-metric b, .cc-mark b, .td-pct, .ex-today, .ch-summary-date, .x-period-range, .td .ds-source,
+.x-table td, .x-table th, .x-facts dd, .ch-card svg text { font-variant-numeric: tabular-nums; }
+
+/* Measurements read first: selected values are the largest type on a Technical Details screen */
+.ch-metric b { font: 700 26px/30px var(--font-brand); letter-spacing: -.01em; }
+.ch-metric.ch-missing b { font: 600 15px/22px var(--font-ui); letter-spacing: 0; }
+.ch-metric small { letter-spacing: 0; }
+
+/* Brand voice: tighter tracking on large Rubik, none on UI text */
+.x-page h1 { letter-spacing: -.01em; }
+.x-page h2 { letter-spacing: -.005em; }
+/* Eyebrows are short labels, not shouting: sentence case, soft tracking (literal uppercase strings stay as written) */
+.x-page .x-eyebrow, .x-eyebrow { font: 600 13px/18px var(--font-ui) !important; letter-spacing: .02em; text-transform: none; }
+
+/* Graphic vocabulary: the ripple rule. A hand-drawn wave line replaces straight dividers between reading sections. */
+.ds-ripple, .td .x-block, .td .sc, .td .ch-takeaway, .td .td-source { --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='8' viewBox='0 0 32 8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4 T24 4 T32 4' fill='none' stroke='%23123f4a' stroke-opacity='.28' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ds-ripple { height: 8px; background: var(--ripple) repeat-x center; }
+.td .x-block, .td .sc, .td .ch-takeaway, .td .td-source { position: relative; border-top: 0; padding-top: 28px; }
+.td .x-block::before, .td .sc::before, .td .ch-takeaway::before, .td .td-source::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 8px; background: var(--ripple) repeat-x left center; }

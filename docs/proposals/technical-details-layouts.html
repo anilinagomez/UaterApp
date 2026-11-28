@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical Details: groups and states</title>
+<style>
+body{margin:0;padding:24px;background:#f4f8fa;color:#123f4a;font:15px/22px system-ui,sans-serif}h1{font:700 26px/32px system-ui;margin:0 0 4px}h2{font:700 18px/24px system-ui;margin:32px 0 4px}p.n{margin:0 0 16px;max-width:760px;color:#2b5560}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.col h3{margin:0 0 8px;font:700 12px/16px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#2b5560}
+.ph{background:#cfe8f5;border:2px solid #123f4a;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.w360{width:360px}.w430{width:430px}
+.g{border-radius:10px;padding:8px 10px;font:600 13px/18px system-ui;background:rgb(18 63 74/9%)}
+.g b{display:block;font:700 12px/16px system-ui;letter-spacing:.06em;color:#2b5560}
+.A{border-left:4px solid #123f4a}.B{border-left:4px solid #8e4a2a}.C{border-left:4px solid #0e5a78}.D{border-left:4px solid #f28c1e}.E{border-left:4px solid #6b3fa0}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.cards i{flex:1 1 96px;min-width:96px;border:2px solid #0e5a78;border-radius:10px;padding:4px 8px;font-style:normal;background:#d3e6ee;font:600 12px/16px system-ui}
+.cards i.r{border-color:#4fa3d1;background:#e0f3fc}.cards i.d{border-color:#f28c1e;background:#fdebd3}.cards i.g2{border-color:#8e4a2a;background:#f3e3d1}
+.chart{height:90px;border-bottom:1.5px solid rgb(18 63 74/20%);position:relative;background:linear-gradient(transparent 49%,rgb(18 63 74/12%) 50%,transparent 51%)}
+.bad{outline:2px dashed #c8452b}
+.cap{font-size:13px;color:#2b5560;max-width:360px;margin-top:8px}
+</style></head><body>
+<h1>Technical Details: five groups, scalable states</h1>
+<p class="n">Wireframes of the structure only. Group colors: A context, B time, C visualization, D selected-date results, E interpretation and evidence. Every existing element sits in one of these groups (see <code>docs/TECHNICAL-DETAILS-INVENTORY.md</code>). Not verified in a browser.</p>
+
+<h2>Value cards as the number of series grows (the one layout change)</h2>
+<div class="row">
+ <div class="col"><h3>Before: fixed single row, 360 px, 4 series</h3><div class="ph w360"><div class="g D bad"><b>D · SELECTED DATE</b><div style="display:flex;gap:8px"><i style="flex:1 1 0;min-width:0;border:2px solid #0e5a78;border-radius:10px;padding:4px;font:600 11px/14px system-ui;overflow:hidden">River flow 24.4 cfs</i><i style="flex:1 1 0;min-width:0;border:2px solid #4fa3d1;border-radius:10px;padding:4px;font:600 11px/14px system-ui;overflow:hidden">Rainfall 0.00 in</i><i style="flex:1 1 0;min-width:0;border:2px solid #8e4a2a;border-radius:10px;padding:4px;font:600 11px/14px system-ui;overflow:hidden">Groundwater con…</i><i style="flex:1 1 0;min-width:0;border:2px solid #f28c1e;border-radius:10px;padding:4px;font:600 11px/14px system-ui;overflow:hidden">Municipal u…</i></div></div></div><p class="cap">Four cards squeezed into one row: labels risk truncation.</p></div>
+ <div class="col"><h3>After: cards share the row, then wrap as a group</h3><div class="ph w360"><div class="g D"><b>D · SELECTED DATE</b><div class="cards"><i>River flow<br>24.4 cfs</i><i class="r">Rainfall<br>0.00 in</i><i class="g2">Groundwater<br>82% of typical</i><i class="d">Municipal use<br>17.8 cfs</i></div></div></div><p class="cap">Minimum 96 px per card; the fourth wraps to a second row; full labels and values kept.</p></div>
+</div>
+
+<h2>Full screen structure, single series and two series</h2>
+<div class="row">
+ <div class="col"><h3>River flow only, 360 px</h3><div class="ph w360">
+  <div class="g A"><b>A · CONTEXT</b>Back · river selector · TECHNICAL DETAILS · River flow</div>
+  <div class="g B"><b>B · TIME</b>Viewing period · range · observation frequency</div>
+  <div class="g C"><b>C · VISUALIZATION</b>Subtitle · Compared with typical | Actual values · Compare with chips<div class="chart"></div></div>
+  <div class="g D"><b>D · RESULTS</b><div class="cards"><i>River flow<br>52% of typical</i></div>Below typical</div>
+  <div class="g E"><b>E · INTERPRETATION &amp; EVIDENCE</b>Pattern · table / CSV · Why it matters · accordions · Data source</div></div></div>
+ <div class="col"><h3>River flow + Rainfall + Water use, 430 px</h3><div class="ph w430">
+  <div class="g A"><b>A · CONTEXT</b>unchanged</div><div class="g B"><b>B · TIME</b>unchanged, same period for every series</div>
+  <div class="g C"><b>C · VISUALIZATION</b>Title shows active series · chips filled by condition color<div class="chart"></div></div>
+  <div class="g D"><b>D · RESULTS</b><div class="cards"><i>River flow<br>76% of typical</i><i class="r">Rainfall<br>82% of typical</i><i class="d">Water use<br>117% of typical</i></div></div>
+  <div class="g E"><b>E · INTERPRETATION &amp; EVIDENCE</b>Takeaway for all active series · table &amp; CSV include all · accordions · Data source</div></div></div>
+</div>
+</body></html>

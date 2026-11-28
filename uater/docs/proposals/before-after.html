@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uater: proposed refinements, before and after</title>
+<style>
+:root{--card:#e8f7ff;--teal:#123f4a;--soft:#2b5560;--river:#0e5a78;--rain:#4fa3d1;--ground:#8e4a2a;--demand:#f28c1e;--ochre:#ffb547;--bg:#cfe8f5;
+--tint1:rgb(18 63 74/5%);--tint2:rgb(18 63 74/9%);--line:rgb(18 63 74/14%)}
+*{box-sizing:border-box}body{margin:0;padding:32px 24px 64px;background:#f4f8fa;color:var(--teal);font:15px/22px "Figtree",system-ui,sans-serif}
+h1{font:700 28px/34px system-ui;margin:0 0 4px}h2{font:700 20px/26px system-ui;margin:40px 0 4px}p.n{margin:0 0 16px;color:var(--soft);max-width:760px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;align-items:start;max-width:880px}
+.col h3{margin:0 0 8px;font:700 13px/18px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.phone{width:360px;max-width:100%;background:var(--bg);border-radius:28px;padding:16px;border:2px solid var(--teal);display:flex;flex-direction:column;gap:12px;position:relative}
+.pin{position:absolute;right:-10px;width:22px;height:22px;border-radius:50%;background:var(--ochre);border:2px solid var(--teal);font:800 11px/18px system-ui;text-align:center;color:var(--teal)}
+.note{margin-top:12px;font-size:13px;line-height:18px;color:var(--soft)}
+.note b{color:var(--teal)}
+/* BEFORE style: boxes and heavy outlines */
+.b-box{border:2.5px solid var(--teal);border-radius:14px;background:var(--card);padding:12px}
+.b-box h4{margin:0 0 4px;font:800 16px/20px system-ui}.b-box p{margin:0;font:800 14px/18px system-ui}
+.b-btn{border:2.5px solid var(--teal);border-radius:22px;padding:10px 14px;background:var(--card);font:800 15px/20px system-ui;text-align:center}
+.b-btn.p{background:var(--river);color:#fff}
+.b-row{display:flex;gap:8px}.b-row>*{flex:1}
+.metric{border:2px solid var(--teal);border-radius:10px;padding:6px 10px;background:#dceef8}.metric small{display:block;font:700 12px/16px system-ui;color:var(--soft)}.metric b{font:800 22px/26px system-ui}
+.chart{height:110px;border-radius:12px;background:var(--card);position:relative;overflow:hidden;border:2.5px solid var(--teal)}
+.chart i{position:absolute;left:10px;right:10px;height:3px;background:var(--river);top:60px;border-radius:2px;transform:skewY(-6deg)}
+.chart u{position:absolute;left:10px;right:10px;border-top:2px dashed #5f7684;top:40px}
+/* AFTER style: tint and divider */
+.a-sec{padding-top:16px;border-top:1.5px solid var(--line)}
+.a-sec h4{margin:0 0 4px;font:700 18px/24px system-ui}.a-sec p{margin:0;font:400 15px/22px system-ui}.a-sec small{display:block;margin-top:4px;font:500 13px/18px system-ui;color:var(--soft)}
+.a-acc{border-radius:16px;background:var(--tint2);padding:12px 16px;font:600 15px/20px system-ui;display:flex;justify-content:space-between}
+.a-btn{border-radius:999px;padding:10px 16px;background:var(--tint2);font:600 15px/20px system-ui;text-align:center}
+.a-btn.p{background:var(--river);color:#fff}
+.a-metric{border-radius:10px;padding:8px 10px;background:var(--tint2);border-left:4px solid var(--river)}
+.a-metric small{display:block;font:500 13px/18px system-ui;color:var(--soft)}.a-metric b{font:700 22px/26px system-ui}
+.a-chart{height:110px;position:relative;border-bottom:1.5px solid var(--line)}
+.a-chart i{position:absolute;left:0;right:0;height:3px;background:var(--river);top:60px;border-radius:2px;transform:skewY(-6deg)}
+.a-chart u{position:absolute;left:0;right:0;border-top:1.5px dashed #5f7684;top:40px}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font:600 14px/20px system-ui}
+.warn{background:#fdecd2;color:#8a4b00}
+.tab{padding:10px 12px;border-radius:999px;font:700 14px/20px system-ui;text-align:center;flex:1}
+.b-tab{border:2.5px solid var(--teal);background:var(--card)}.b-tab.on{background:var(--river);color:#fff}
+.a-tab{background:var(--tint2)}.a-tab.on{background:var(--river);color:#fff}
+.map{height:150px;border-radius:16px;background:linear-gradient(135deg,#bfe0c9,#cfe8f5);position:relative}
+.big{font:800 54px/56px system-ui;color:var(--river);margin:0}.big2{font:700 54px/56px system-ui;color:var(--river);margin:0}
+.scene{height:150px;border-radius:20px;background:linear-gradient(#9ecbe6,#cfe8f5)}
+.q{font-size:13px;color:var(--soft)}
+</style></head><body>
+<h1>Uater: proposed refinements</h1>
+<p class="n">Illustrative before and after wireframes drawn in Uater's palette. They do not replace or change any approved screen. Captions name the findings in <code>docs/UI-DESIGN-AUDIT.md</code>. Sizes are proposals to validate in the real app.</p>
+
+<h2>1. Technical Details, lower area</h2>
+<p class="n">Findings A2, A3, A4, A6. Same content, same order. Boxes only where something is pressed or compared.</p>
+<div class="pair">
+ <div class="col"><h3>Before</h3>
+  <div class="phone">
+   <div class="chart"><u></u><i></i></div>
+   <div class="b-row"><div class="metric"><small>River flow</small><b>24.4</b></div><div class="metric"><small>Rainfall</small><b>0.00</b></div></div>
+   <div class="b-box"><h4>Chart takeaway</h4><p>River flow stayed below typical.</p></div>
+   <div class="b-row"><div class="b-btn">View data table</div><div class="b-btn p">Download CSV</div></div>
+   <div class="b-box"><h4>Why it matters</h4><p>Lower flow means less water for habitat.</p></div>
+   <div class="b-box"><h4>How this comparison works</h4></div>
+   <div class="b-box"><h4>Data source</h4><p>USGS 01101000 · Nov 22</p></div>
+  </div>
+  <p class="note"><b>Issue:</b> seven outlined boxes with 2.5 px strokes and several radii. Edges outnumber ideas.</p></div>
+ <div class="col"><h3>After (proposed)</h3>
+  <div class="phone">
+   <div class="a-chart"><u></u><i></i></div>
+   <div class="b-row"><div class="a-metric"><small>River flow</small><b>24.4</b></div><div class="a-metric" style="border-left-color:var(--rain)"><small>Rainfall</small><b>0.00</b></div></div>
+   <div class="a-sec"><h4>Chart takeaway</h4><p>River flow stayed below typical.</p><small>These trends occur at the same time but do not show cause and effect.</small></div>
+   <div class="b-row"><div class="a-btn">View data table</div><div class="a-btn p">Download CSV</div></div>
+   <div class="a-sec"><h4>Why it matters</h4><p>Lower flow means less water for habitat.</p></div>
+   <div class="a-acc"><span>How this comparison works</span><span>▾</span></div>
+   <div class="a-sec"><h4>Data source</h4><p>USGS 01101000 · Nov 22</p></div>
+  </div>
+  <p class="note"><b>Benefit:</b> value cards and the accordion keep a shape; everything else reads as text on a divider. One filled action. 10/16 px radii.</p></div>
+</div>
+
+<h2>2. Today</h2>
+<p class="n">Findings A1, A6. The condition is the one dominant element; the two paths below it are quiet.</p>
+<div class="pair">
+ <div class="col"><h3>Before</h3>
+  <div class="phone">
+   <div class="scene"></div>
+   <p class="big">52%</p><div class="chip warn" style="align-self:flex-start">Below typical</div>
+   <div class="b-box"><h4>What changed?</h4><p>Is it getting better or worse?</p></div>
+   <div class="b-box"><h4>Water Journey</h4><p>How does the whole system work?</p></div>
+  </div>
+  <p class="note"><b>Issue:</b> the value and two same-weight outlined cards compete for the first look.</p></div>
+ <div class="col"><h3>After (proposed)</h3>
+  <div class="phone">
+   <div class="scene"></div>
+   <p class="big2">52%</p><div class="chip warn" style="align-self:flex-start">Below typical</div>
+   <div class="a-acc"><span>What changed?</span><span>▾</span></div>
+   <div class="a-sec" style="padding-top:12px"><p><b>Water Journey</b> <span class="q">How does the whole system work? →</span></p></div>
+  </div>
+  <p class="note"><b>Benefit:</b> value and status lead; "What changed?" is one tinted row; Water Journey becomes a text row. Both remain one tap away.</p></div>
+</div>
+
+<h2>3. Explore, top overlay</h2>
+<p class="n">Findings A5, A8. The map stays the largest element; helper text folds into the status line; selection is carried by fill.</p>
+<div class="pair">
+ <div class="col"><h3>Before</h3>
+  <div class="phone">
+   <div style="font:800 28px/32px system-ui">Explore</div>
+   <div class="b-row"><div class="tab b-tab on">Conditions</div><div class="tab b-tab">Monitoring</div><div class="tab b-tab">Community</div></div>
+   <div style="font:600 14px/18px system-ui">How is the watershed doing?</div>
+   <div class="b-row" style="align-items:center"><div class="b-btn" style="flex:0 0 auto">River flow ▾</div><span style="font:600 15px/20px system-ui">52% of typical today</span></div>
+   <div class="map"></div>
+  </div>
+  <p class="note"><b>Issue:</b> four stacked rows above the map; outlined tabs make the selected one hard to separate.</p></div>
+ <div class="col"><h3>After (proposed)</h3>
+  <div class="phone">
+   <div style="font:700 28px/32px system-ui">Explore</div>
+   <div class="b-row"><div class="tab a-tab on">Conditions</div><div class="tab a-tab">Monitoring</div><div class="tab a-tab">Community</div></div>
+   <div class="b-row" style="align-items:center"><div class="a-btn" style="flex:0 0 auto;border:1.5px solid var(--river)">River flow ▾</div><span style="font:500 14px/20px system-ui;color:var(--soft)">52% of typical today</span></div>
+   <div class="map" style="height:178px"></div>
+  </div>
+  <p class="note"><b>Benefit:</b> the helper line folds away (still available as a tooltip on the selector), the map gains height, and selected tabs read by fill alone.</p></div>
+</div>
+</body></html>

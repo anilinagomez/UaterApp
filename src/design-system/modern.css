@@ -1,0 +1,176 @@
+/* Modern skin for Technical Details, Explore and their shared controls.
+   Everything is scoped under .x-app, so the approved Today screen (rendered outside it) is not affected.
+   Principles: fill over outline, 1 px hairlines, near-white surfaces on the pale blue ground, condition tints, tabular numerals. */
+.x-app {
+  --surface: #f7fbfd;                       /* near-white group surface */
+  --hair: rgb(18 63 74 / 16%);              /* 1 px border */
+  --track: rgb(18 63 74 / 8%);              /* segmented track */
+  --tint-river: rgb(14 90 120 / 10%);
+  --tint-rain: rgb(79 163 209 / 16%);
+  --tint-ground: rgb(142 74 42 / 11%);
+  --tint-demand: rgb(242 140 30 / 16%);
+  --tint-quality: rgb(107 63 160 / 11%);
+  --text-river: #0e5a78; --text-rain: #1d6b94; --text-ground: #8e4a2a; --text-demand: #a84f00; --text-quality: #6b3fa0;
+}
+
+/* Header: lighter back button, sentence-case secondary label */
+.x-app .x-back { border-color: transparent; background: transparent; }
+.x-app .x-back::before { border-color: transparent; background: transparent; }
+
+/* Viewing period: neutral surface, hairline, no heavy outline */
+.x-app .x-period-btn { background: var(--surface); border: 1px solid var(--hair); font-weight: 600; }
+.x-app .x-period-range { color: var(--teal-soft); font-size: 13px; line-height: 18px; }
+
+/* Segmented controls (mode, Map | List): soft track, filled selected segment, no outline */
+.x-app .ch-seg, .x-app .ex-bar .x-viewtoggle { background: var(--track); }
+.x-app .ch-seg::before, .x-app .ex-bar .x-viewtoggle::before { border: 0; }
+.x-app .ch-seg button, .x-app .ex-bar .x-viewtoggle button { color: var(--teal); background: transparent; font-weight: 600; transition: background 160ms ease, color 160ms ease; }
+.x-app .ch-seg button[aria-pressed="true"], .x-app .ex-bar .x-viewtoggle button[aria-pressed="true"] { background: var(--teal); color: #fff; border-radius: var(--radius-pill); }
+.x-app .ex-bar .x-viewtoggle { background: rgb(247 251 253 / 94%); box-shadow: 0 1px 4px rgb(18 63 74 / 18%); }
+
+/* Selected-date summary: soft condition tints, no outline, large tabular value */
+.x-app .ch-metric { border: 0; border-radius: 14px; padding: 8px 12px; }
+.x-app .ch-tone-primary { background: var(--tint-river); }
+.x-app .ch-tone-rain { background: var(--tint-rain); }
+.x-app .ch-tone-earth { background: var(--tint-ground); }
+.x-app .ch-tone-secondary, .x-app .ch-tone-comparison { background: var(--tint-demand); }
+.x-app .ch-tone-neutral { background: var(--track); }
+.x-app .ch-metric b { font-size: 30px; line-height: 34px; }
+.x-app .ch-metric span:first-child { font: 600 13px/18px var(--font-ui, "Figtree", sans-serif); color: var(--teal-soft); }
+
+/* Compare with: tinted unselected chips with condition text, filled selected chips */
+.x-app .cmp-with { border-top: 1px solid var(--hair); }
+.x-app .cmp-with .x-eyebrow { font-weight: 600; }
+.x-app .pj-fchip[data-cond] { border: 1px solid transparent; }
+.x-app .pj-fchip[data-cond="river"] { background: var(--tint-river); color: var(--text-river); }
+.x-app .pj-fchip[data-cond="rain"] { background: var(--tint-rain); color: var(--text-rain); }
+.x-app .pj-fchip[data-cond="ground"] { background: var(--tint-ground); color: var(--text-ground); }
+.x-app .pj-fchip[data-cond="demand"] { background: var(--tint-demand); color: var(--text-demand); }
+.x-app .pj-fchip[data-cond][aria-pressed="true"] { background: var(--c); color: var(--on); border-color: var(--c); }
+
+/* Takeaway, sections, source: plain hairlines instead of the ripple rule */
+.x-app .td .x-block::before, .x-app .td .sc::before, .x-app .td .ch-takeaway::before, .x-app .td .td-source::before { display: none; }
+.x-app .td .x-block, .x-app .td .sc, .x-app .td .ch-takeaway, .x-app .td .td-source { border-top: 1px solid var(--hair); padding-top: 20px; }
+
+/* Actions: equal height, secondary on a quiet surface, primary solid */
+.x-app .td .ch-actions .x-btn { min-height: 44px; height: 44px; border-radius: 12px; font: 600 15px/20px var(--font-ui, "Figtree", sans-serif); border: 1px solid var(--hair); background: var(--surface); }
+.x-app .td .ch-actions .x-btn.x-btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* Accordions: a plain row with a separator */
+.x-app .x-disclosure { border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: transparent; }
+.x-app .x-disclosure summary { padding: 12px 0; font: 600 16px/22px var(--font-ui, "Figtree", sans-serif); }
+.x-app .x-disclosure-body { padding: 0 0 16px; }
+
+/* How conditions connect: softer marks */
+.x-app .cc-mark { border: 0; background: var(--track); }
+.x-app .cc-mark[data-cond="river"] { background: var(--tint-river); }
+.x-app .cc-mark[data-cond="rain"] { background: var(--tint-rain); }
+.x-app .cc-mark[data-cond="ground"] { background: var(--tint-ground); }
+.x-app .cc-mark[aria-current="true"] { background: var(--c); }
+
+/* Data source map button: quiet */
+.x-app .ctx-src-map::before { border: 1px solid var(--hair); background: var(--surface); }
+
+/* Explore: lightweight tab track, selector, utility controls */
+.x-app .ex-tabs .x-modes { background: rgb(247 251 253 / 92%); border-radius: var(--radius-pill); padding: 4px; gap: 4px; box-shadow: 0 1px 4px rgb(18 63 74 / 14%); }
+.x-app .ex-tabs .x-modes button { border: 0; background: transparent; color: var(--teal); font-weight: 600; height: 40px; min-height: 40px; }
+.x-app .ex-tabs .x-modes button.on { background: var(--teal); color: #fff; }
+.x-app .ex-select { background: var(--surface); border-width: 1px; box-shadow: 0 1px 4px rgb(18 63 74 / 14%); }
+.x-app .ex-hint { color: var(--teal-soft); font-weight: 500; }
+.x-app .ex-fbtn::before, .x-app .ex-map .x-map-controls button::before, .x-app .ex-bar .x-circle::before { border: 1px solid var(--hair); background: var(--surface); box-shadow: 0 1px 4px rgb(18 63 74 / 22%); }
+.x-app .ex-pill { border: 1px solid var(--hair); background: rgb(247 251 253 / 94%); }
+.x-app .ex-pill-btn { border-width: 1px; font-weight: 600; }
+/* Quieter basemap so markers and rivers carry the information */
+.x-app .x-tiles img { filter: saturate(.55) contrast(.94) brightness(1.04); }
+
+/* List view: rows with hairline dividers instead of one card per item */
+.x-app .ex-card { border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: transparent; padding: 12px 0; }
+.x-app .ex-card-text strong { font-weight: 600; }
+
+/* =====================================================================
+   The same skin on every other screen under .x-app (Contribute, Events, My River, Missions, Projects, Wildlife, Settings, Staff, station and detail pages, sheets).
+   Not applied to Today, onboarding or Water Journey.
+   ===================================================================== */
+.x-app .x-card, .x-app .x-row-card, .x-app .x-list > li > .x-row, .x-app .x-option, .x-app .x-note, .x-app .x-sheet, .x-app .wl-card, .x-app .qr-banner, .x-app .area-step {
+  border: 1px solid var(--hair); background: var(--surface);
+}
+.x-app .x-card { border-radius: var(--radius-md); }
+.x-app .x-note { border-left-width: 4px; }
+.x-app .x-note-warn { border-left-color: var(--warning); background: #fdf0dc; }
+.x-app .x-note-error { border-left-color: var(--critical); background: #fbe9e5; }
+.x-app .x-option.on { background: var(--track); border-color: var(--teal); }
+.x-app .x-sheet { box-shadow: 0 -2px 16px rgb(18 63 74 / 16%); }
+.x-app .x-sheet-handle { background: var(--hair); }
+
+/* Buttons: hairline secondary, solid teal primary, warm accent kept */
+.x-app .x-btn { border: 1px solid var(--hair); background: var(--surface); color: var(--teal); font-weight: 600; border-radius: 12px; }
+.x-app .x-btn.x-btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.x-app .x-btn.x-btn-warm { background: var(--ochre); border-color: var(--ochre); color: var(--ink); }
+.x-app .x-btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.x-app .x-btn:disabled { border-style: solid; }
+
+/* Chips, rail filters, circular buttons */
+.x-app .x-chip { border-width: 1px; }
+.x-app .x-chip-ok { border-color: var(--success); }
+.x-app .x-chip-warn { border-color: var(--warning); }
+.x-app .x-modes button { border: 1px solid var(--hair); background: var(--surface); font-weight: 600; }
+.x-app .x-modes button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.x-app .x-circle { border: 1px solid var(--hair); background: var(--surface); }
+.x-app .x-circle[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.x-app .x-circle.x-back { border-color: transparent; background: transparent; }
+
+/* Forms and tables */
+.x-app .x-field input, .x-app .x-field select, .x-app .x-field textarea, .x-app input[type="text"], .x-app input[type="search"], .x-app textarea, .x-app select {
+  border: 1px solid var(--hair); background: var(--surface); border-radius: 12px;
+}
+.x-app .x-table-wrap { border: 1px solid var(--hair); border-radius: var(--radius-md); }
+.x-app .x-table th, .x-app .x-table td { border-color: var(--hair); }
+
+/* Typography on all screens: sentence-case secondary headings, no heavy weights on labels */
+.x-app .x-field { font-weight: 600; }
+.x-app .x-row strong, .x-app .x-card-title { font-weight: 600; }
+
+/* Accordion group: one continuous list, one hairline between rows, no gaps or boxes */
+.x-app .td-acc { display:flex; flex-direction:column; gap:0; border-top:1px solid var(--hair); }
+.x-app .td-acc > .x-anchor { display:block; height:0; }
+.x-app .td-acc .x-disclosure { border-top:0; border-bottom:1px solid var(--hair); }
+.x-app .td-acc .x-disclosure summary { min-height:48px; padding:12px 0; }
+/* Never two rules in a row: the group already ends on a line, so the source block adds none */
+.x-app .td-acc + .td-source { border-top:0; padding-top:4px; }
+
+/* Groundwater status: comparison in medium weight, delay as quiet secondary text */
+.x-app .ch-summary-note b { font-weight: 600; font-size: 15px; }
+.x-app .gw-delay { font: 500 13px/18px var(--font-ui, "Figtree", sans-serif); color: var(--teal-soft); }
+
+/* Accessible condition text colours for plot headers; metric cards: value, then unit below (always stacked) */
+.x-app { --text-river: #0e5a78; --text-rain: #1d6b94; --text-ground: #8e4a2a; --text-demand: #a84f00; }
+.x-app .ch-value-line { display: block; }
+.x-app .ch-value-line small { display: block; margin-top: 0; }
+
+/* ---- Stable interaction: nothing in or around the chart changes size when the selected date changes ---- */
+/* Equal-width cards (basis 0, 96 px floor), equal height; value and unit lines have reserved height; tabular digits */
+.x-app .ch-metrics { align-items: stretch; }
+.x-app .ch-metrics > .ch-metric { flex: 1 1 0; min-width: 96px; min-height: 100px; }
+.x-app .ch-value-line { min-height: 52px; white-space: nowrap; overflow: hidden; }
+.x-app .ch-value-line b { display: block; min-height: 34px; font-variant-numeric: tabular-nums; }
+.x-app .ch-value-line small { min-height: 18px; white-space: nowrap; }
+.x-app .ch-metric.ch-missing .ch-value-line b { white-space: normal; overflow-wrap: anywhere; }
+/* Date line fixed to one line; status container keeps its reserved height (set per screen) and allows two lines */
+.x-app .ch-summary-date { display: block; min-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.x-app .ch-summary-note { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 8px; }
+/* The chart never reflows or selects text while dragging; vertical page scroll still works outside a horizontal drag */
+.x-app .ch-card { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; contain: layout; }
+.x-app .ch-card svg { display: block; }
+
+/* Chart layout choice sits under Compare with: compact, secondary */
+.x-app .ch-layout { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+.x-app .ch-layout .ch-seg button { min-height:40px; height:40px; font-size:14px; }
+
+/* How conditions connect: three identical cards in equal columns, fixed height, rows at the same positions in every card */
+.x-app .cc-row { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr); align-items:center; gap:0; flex-wrap:nowrap; }
+.x-app .cc-arrow { width:24px; justify-self:center; align-self:center; text-align:center; line-height:1; }
+.x-app .cc-mark { box-sizing:border-box; width:100%; height:104px; min-height:104px; padding:8px 10px; border-radius:var(--radius-sm); display:grid; grid-template-rows:18px 30px 16px 20px; align-content:center; justify-items:start; gap:0; text-align:left; overflow:hidden; }
+.x-app .cc-name { font:600 13px/18px var(--font-ui, "Figtree", sans-serif); white-space:nowrap; }
+.x-app .cc-pct { font:700 26px/30px var(--font-brand, "Rubik", sans-serif); letter-spacing:-.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.x-app .cc-unit { font:500 12px/16px var(--font-ui, "Figtree", sans-serif); white-space:nowrap; }
+.x-app .cc-status { font:600 12px/20px var(--font-ui, "Figtree", sans-serif); white-space:nowrap; }

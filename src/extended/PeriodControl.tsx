@@ -32,14 +32,20 @@ export function PeriodSelector({ period, onOpen, id, note }: { period: Period; o
 
 /** Compact version that sticks under the header once the main selector scrolls away. */
 export function StickyPeriod({ period, onOpen, target }: { period: Period; onOpen: () => void; target: string }) {
-  const [show, setShow] = useState(false);
+  const [selectorSeen, setSelectorSeen] = useState(true);
+  const [chartSeen, setChartSeen] = useState(false);
+  // Appropriate = the main selector has scrolled away AND the chart is still on screen. Past the chart it hides, so it never sits over headings.
+  const show = !selectorSeen && chartSeen;
   useEffect(() => {
     const el = document.getElementById(target);
-    const root = el?.closest(".x-scroll") ?? null;
+    const root = (el?.closest(".x-scroll") ?? null) as Element | null;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting), { root: root as Element | null });
-    io.observe(el);
-    return () => io.disconnect();
+    const a = new IntersectionObserver(([e]) => setSelectorSeen(e.isIntersecting), { root });
+    a.observe(el);
+    const chart = document.querySelector(".ch-shell");
+    const b = new IntersectionObserver(([e]) => setChartSeen(e.isIntersecting), { root });
+    if (chart) b.observe(chart);
+    return () => { a.disconnect(); b.disconnect(); };
   }, [target]);
   return (
     <div className={`x-period-sticky ${show ? "show" : ""}`} aria-hidden={!show}>

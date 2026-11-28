@@ -92,7 +92,7 @@
 }
 
 /* River switcher sheet */
-.rs-scrim { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgb(18 63 74 / 32%); animation: rs-fade 200ms ease-out; }
+.rs-scrim { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgb(33 78 115 / 32%); animation: rs-fade 200ms ease-out; }
 .rs-sheet { width: 100%; max-width: 560px; max-height: 75dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px 20px max(20px, env(safe-area-inset-bottom)); border: var(--stroke-w) solid var(--ink); border-bottom: 0; border-radius: 28px 28px 0 0; background: var(--paper); color: var(--teal); font-family: "Figtree", sans-serif; animation: rs-up 240ms cubic-bezier(.2, .8, .2, 1); }
 @keyframes rs-fade { from { opacity: 0; } }
 @keyframes rs-up { from { transform: translateY(40px); opacity: 0; } }

@@ -14,7 +14,7 @@ export const kindsByMode: Record<Mode, Kind[]> = {
 
 export const kindMeta: Record<Kind, { label: string; shape: string; color: string; marker: "gauge" | "well" | "sample" | "issue" | "project" | "place" }> = {
   irwa: { label: "IRWA monitoring", shape: "Purple circle (gauge)", color: "#6B3FA0", marker: "gauge" },
-  noaa: { label: "NOAA / NWS station", shape: "Blue hexagon (rain gauge)", color: "#4FA3D1", marker: "gauge" },
+  noaa: { label: "NOAA / NWS station", shape: "Blue hexagon (rain gauge)", color: "#6BB6E3", marker: "gauge" },
   usgs: { label: "USGS monitoring", shape: "Ochre square (well)", color: "#E3A94F", marker: "well" },
   obs: { label: "Community observation", shape: "Terracotta triangle (issue)", color: "#C9772E", marker: "issue" },
   need: { label: "Community mission need", shape: "Teal circle (sample)", color: "#123F4A", marker: "sample" },

@@ -5,7 +5,7 @@ import { PeriodMenu } from "./PeriodControl";
 import { measurementFor, watershedOf } from "../data/conditions";
 import { rainPct } from "./OverTime";
 import { ECO_REF_CFS, RAIN_EVENT_IN, aggregationFor, fmtDate, periodFor, periodLabel, rainFlowPoints, rainTakeaway, rangeText, type Aggregation, type RainPoint } from "./period";
-import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SampleNotice, SegmentedControl, TypicalMarker, TYPICAL_GUTTER, linePts, SelectedMarker, SelectedSummary, SeriesLabel, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, monotone, niceMax, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
+import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SampleNotice, SegmentedControl, ModeControl, TypicalMarker, PlotHeader, COND_TEXT, TYPICAL_GUTTER, GUTTER_L, GUTTER_R, GUTTER_R_DUAL, linePts, SelectedMarker, SelectedSummary, SeriesLabel, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, monotone, niceMax, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
 
 const BLUE = ct.primary;
 const BLUE_FILL = ct.primaryFill;
@@ -42,7 +42,7 @@ function Chart({ data, agg, mode, typDaily, showRain, showEco: showEcoProp, idx,
   const flowV = (d: RainPoint) => (norm ? d.pctOfTypical : d.flow);
   const rainV = (d: RainPoint) => (norm ? rainPct(d, typDaily) : d.rain);
   const narrow = w < 360;
-  const L = TYPICAL_GUTTER, R = showRain ? 44 : 22, T = 56, B = 38, H = 336;
+  const L = mode === "norm" ? TYPICAL_GUTTER : GUTTER_L, R = showRain && mode !== "norm" ? GUTTER_R_DUAL : GUTTER_R, T = 56, B = 38, H = 284;
   const plotW = w - L - R, plotH = H - T - B;
   const x = (i: number) => L + (i / Math.max(1, N - 1)) * plotW;
   const bw = Math.max(2, Math.min(10, (plotW / N) * 0.45));
@@ -63,16 +63,12 @@ function Chart({ data, agg, mode, typDaily, showRain, showEco: showEcoProp, idx,
         aria-label={`Combined chart: river flow line on the left scale in cubic feet per second${showRain ? " and rainfall bars on the right scale in inches" : ""}, one shared timeline, ${data[0].label} to ${data[N - 1].label}. A data table is available below.`}
         {...selectionHandlers({ ref, L, plotW, N, idx, setIdx })}>
         <g id="Scale titles">
-          <text x={L} y={16} fontSize="14" fontWeight="800" fill="var(--teal)">{norm ? "Percent of typical" : "River flow"}</text>
-          <text x={L} y={33} fontSize="12" fontWeight="600" fill={ct.axis}>{norm ? "100% = typical for the same period" : narrow ? "cfs" : "Cubic feet per second (cfs)"}</text>
-          {showRain && !norm && (<>
-            <text x={w - R} y={16} textAnchor="end" fontSize="14" fontWeight="800" fill="#23749F">Rainfall</text>
-            <text x={w - R} y={33} textAnchor="end" fontSize="12" fontWeight="600" fill="#23749F">{narrow ? "in/day" : "Inches per day"}</text>
-          </>)}
+          <PlotHeader x={0} y={16} names={[{ name: norm ? "River flow" : "River flow", color: COND_TEXT.river }]} unit={norm ? "% of typical" : "cfs"} />
+          {showRain && !norm && <PlotHeader x={w - R} y={16} anchor="end" names={[{ name: "Rainfall", color: COND_TEXT.rain }]} unit="in" />}
         </g>
         <ChartGrid ticks={ticks.map((f) => f * maxFlow)} y={fy} x1={L} x2={w - R} />
-        <YAxisLabels id="Y axis / River flow / Left" edge={0} ticks={ticks.map((f) => f * maxFlow).filter((v) => !(norm && Math.round(v) === 100))} y={fy} x={L} fmt={(v) => `${Math.round(v)}${norm ? "%" : ""}`} />
-        {showRain && !norm && <YAxisLabels id="Y axis / Rainfall / Right" side="right" ticks={ticks.map((f) => f * maxRain)} y={ry} x={w - R} fmt={(v) => String(Math.round(v * 10) / 10)} color="#23749F" />}
+        <YAxisLabels color={norm ? undefined : COND_TEXT.river} id="Y axis / River flow / Left" edge={0} ticks={ticks.map((f) => f * maxFlow).filter((v) => !(norm && Math.round(v) === 100))} y={fy} x={L} fmt={(v) => `${Math.round(v)}${norm ? "%" : ""}`} />
+        {showRain && !norm && <YAxisLabels id="Y axis / Rainfall / Right" side="right" ticks={ticks.map((f) => f * maxRain)} y={ry} x={w - R} fmt={(v) => String(Math.round(v * 10) / 10)} color="var(--text-rain)" />}
         <g id="Plot area">
           <path d={`${flowLine}L${x(N - 1)} ${fy(0)}L${x(0)} ${fy(0)}Z`} fill={ct.primaryFill} opacity=".6" />
           {showRain && norm && <path id="Series / Rainfall" d={gapPath(data.map(rainV), x, ry)} fill="none" stroke={ct.rain} strokeWidth={ct.lineSecondary} strokeLinejoin="round" strokeLinecap="round" />}
@@ -87,10 +83,10 @@ function Chart({ data, agg, mode, typDaily, showRain, showEco: showEcoProp, idx,
         </g>
         {norm && <TypicalMarker y={fy(100)} L={L} />}
         {norm && <SeriesLabel x={w - 4} y={fy(flowV(data[N - 1])) - 9} color={ct.primary}>River flow</SeriesLabel>}
-        {norm && showRain && <SeriesLabel x={w - 4} y={ry(rainV(data[N - 1])) + 17} color="#23749F">Rainfall</SeriesLabel>}
+        {norm && showRain && <SeriesLabel x={w - 4} y={ry(rainV(data[N - 1])) + 17} color="var(--text-rain)">Rainfall</SeriesLabel>}
         {showEco && <SeriesLabel x={L + 4} y={fy(ECO_REF_CFS) - 6} anchor="start" color="#B4543F">Ecological reference</SeriesLabel>}
         <XAxisLabels center idxs={xi} x={x} y={T + plotH + 18} last={N - 1} labels={(i) => data[i].axis} hide={(px0) => !!a && Math.abs(px0 - px) < 46} />
-        {a && <DateCursor x={px} top={T} bottom={T + plotH} chip={{ label: a.axis }} bounds={[0, w]} />}
+        {a && <DateCursor x={px} top={T} bottom={T + plotH} chip={{ label: a.axis }} bounds={[L, w - Math.max(0, R - GUTTER_R)]} />}
         {a && <SelectedMarker cx={px} cy={py} color={ct.primary} />}
         {a && showRain && norm && <SelectedMarker shape="diamond" cx={px} cy={ry(rainV(a))} color={ct.rain} />}
       </svg>
@@ -149,13 +145,13 @@ export function RainResponse() {
   return (
     <Screen><div className="td">
       {header}
-      <ChartShell context="dual" subtitle={sub} period={period}
-        controls={<SegmentedControl label="Scale" value={mode} onChange={(v) => s.setPrefs({ mode: v })} options={[{ id: "norm", label: "Compared with typical" }, { id: "actual", label: "Actual values" }]} />}
+      <ChartShell context="dual" period={period} scaleNote={sub}
+        controls={<ModeControl value={mode} onChange={(v) => s.setPrefs({ mode: v })} />}
         plot={<>
           <Chart data={data} agg={agg} mode={mode} typDaily={typDaily} showRain={showRain} showEco={showEco} idx={idx ?? data.length - 1} setIdx={setIdx} loading={s.periodLoading} />
           <p className="x-sr" aria-live="polite">{at.label}: {rainWord} {at.rain > 0 ? `${at.rain.toFixed(2)} inches` : "none recorded"}, river flow {at.flow.toFixed(1)} cubic feet per second. {status}.</p>
         </>}
-        summary={<SelectedSummary date={at.from === at.to ? fmtDate(at.from) : at.label}
+        summary={<SelectedSummary reserveNote={40} date={at.from === at.to ? fmtDate(at.from) : at.label}
           items={mode === "norm"
             ? [...(showRain ? [{ label: rainWord, value: `${Math.round(rainPct(at, typDaily))}%`, unit: "of typical", tone: "rain" as const }] : []), { label: "River flow", value: `${Math.round(at.pctOfTypical)}%`, unit: "of typical", tone: "primary" as const }]
             : [...(showRain ? [{ label: rainWord, value: at.rain.toFixed(2), unit: "in", tone: "rain" as const }] : []), { label: "River flow", value: at.flow.toFixed(1), unit: "cfs", tone: "primary" as const }]}

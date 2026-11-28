@@ -1,0 +1,175 @@
+/* ===== Evidence status ===== */
+.ev-status { display:inline-flex; align-items:center; gap:5px; font:700 13px/18px "Figtree",sans-serif; color:var(--teal-soft); overflow-wrap:anywhere; }
+.ev-status svg { flex:none; }
+.ev-prototype { color:var(--warning); }
+.ev-unavailable { color:#5F7078; }
+.ev-observed, .ev-community-reviewed { color:var(--success); }
+.ev-community-pending, .ev-observed-old { color:var(--warning); }
+.ev-line { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+
+/* ===== What changed (Today) ===== */
+.wc { border:var(--stroke-w) solid var(--ink); border-radius:var(--radius-md); background:var(--card); color:var(--teal); width:100%; }
+.wc-today { position:absolute; z-index:9; left:var(--side-padding); right:var(--side-padding); width:auto; bottom:calc(var(--nav-height) + 42px + 60px + 10px); max-width:none; }
+.wc-head { width:100%; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 14px; text-align:left; color:inherit; }
+.wc-head > span:first-child { display:flex; flex-direction:column; min-width:0; }
+.wc-head strong { font:800 16px/20px "Figtree",sans-serif; }
+.wc-sub { font:600 13px/17px "Figtree",sans-serif; color:var(--teal-soft); overflow-wrap:anywhere; }
+.wc-chev { display:grid; transition:transform 160ms; }
+.wc.open .wc-chev { transform:rotate(180deg); }
+.wc-body { display:flex; flex-direction:column; gap:8px; padding:0 14px 12px; }
+.wc-body ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
+.wc-body li { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-top:1.5px solid rgb(33 78 115 / 25%); font:600 15px/20px "Figtree",sans-serif; }
+.wc-body li b { font-weight:800; text-align:right; }
+.wc-overall { margin:0; display:flex; flex-direction:column; gap:2px; padding-top:6px; border-top:var(--stroke-w) solid var(--ink); font:600 13px/17px "Figtree",sans-serif; color:var(--teal-soft); }
+.wc-overall strong { font:700 16px/22px "Figtree",sans-serif; color:var(--teal); }
+.x-page .wc { margin:0; }
+
+/* ===== Water journey ===== */
+.wj { border:var(--stroke-w) solid var(--ink); border-radius:var(--radius-lg); background:var(--card); padding:12px; display:flex; flex-direction:column; gap:8px; }
+.wj svg { width:100%; height:auto; display:block; }
+.wj-node { cursor:pointer; outline:none; }
+.wj-node rect { stroke:var(--ink); stroke-width:3; }
+.wj-node text { font:800 13px "Figtree",sans-serif; fill:var(--teal); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.wj-node:focus-visible rect { stroke:var(--river); stroke-width:5; }
+.wj-path { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; }
+.wj-dim { opacity:.32; }
+.wj-on rect { stroke-width:4.5; }
+.wj-panel { margin:0; padding:10px 12px; border:2px solid var(--ink); border-radius:var(--radius-sm); background:#fff8; font:700 16px/23px "Figtree",sans-serif; color:var(--teal); overflow-wrap:anywhere; }
+.wj-hint { margin:0; font:600 13px/18px "Figtree",sans-serif; color:var(--teal-soft); }
+.wj-cta { align-self:flex-start; }
+
+/* ===== Seasonal context ===== */
+.sc { display:flex; flex-direction:column; gap:6px; }
+.sc svg { width:100%; height:auto; display:block; border:2px solid var(--ink); border-radius:var(--radius-sm); background:var(--card); }
+.sc text { font:700 11.5px "Figtree",sans-serif; fill:var(--teal-soft); }
+
+/* ===== Station detail ===== */
+.st-read { border:var(--stroke-w) solid var(--ink); border-radius:var(--radius-lg); background:var(--card); padding:16px; display:flex; flex-direction:column; gap:6px; }
+.st-big { margin:0; font:800 40px/44px "Rubik",sans-serif; color:var(--ground); overflow-wrap:anywhere; }
+.st-big small { font:700 16px/22px "Figtree",sans-serif; color:var(--teal); }
+.st-sub { margin:0; font:700 16px/22px "Figtree",sans-serif; color:var(--teal); }
+.st-trend { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--radius-sm); background:var(--card); }
+
+/* ===== Monitoring filter, areas ===== */
+.mon-filter { margin-top:-4px; }
+.area-sheet { display:flex; flex-direction:column; gap:10px; }
+.area-step { border:var(--stroke-w) solid var(--ink); border-radius:var(--radius-md); background:var(--card); padding:12px; display:flex; flex-direction:column; gap:10px; }
+.x-row-btns .x-btn, .x-actions .x-btn, .x-btn { height:auto; }
+
+/* ===== Reference band (future water quality) ===== */
+.rb { border:2px solid var(--ink); border-radius:var(--radius-md); background:var(--card); padding:12px; display:flex; flex-direction:column; gap:6px; }
+.rb-val { margin:0; font:800 28px/32px "Rubik",sans-serif; color:var(--teal); }
+.rb-bar { position:relative; height:14px; border:2px solid var(--ink); border-radius:8px; background:#fff8; }
+.rb-band { position:absolute; top:0; bottom:0; background:var(--river); opacity:.35; }
+.rb-dot { position:absolute; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border:3px solid var(--ink); background:var(--ochre); transform:rotate(45deg); }
+
+/* ===== QR landing ===== */
+.qr-banner { display:flex; gap:10px; align-items:center; padding:12px; border:var(--stroke-w) solid var(--ink); border-radius:var(--radius-md); background:var(--card); font:700 16px/22px "Figtree",sans-serif; color:var(--teal); }
+
+/* ===== Bilingual layout resilience ===== */
+.x-page h1, .x-page h2, .x-page h3, .x-card-title { overflow-wrap:anywhere; hyphens:auto; }
+.x-chip, .x-badge { max-width:100%; height:auto; white-space:normal; }
+.ds-nav button span:last-child { text-align:center; overflow-wrap:anywhere; max-width:100%; }
+.x-viewrow { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+
+/* ===== Wildlife / ecology ===== */
+.wl-art { flex:none; display:inline-grid; place-items:center; overflow:hidden; border:2.5px solid var(--stroke-primary); border-radius:50%; background:#dceef8; }
+.wl-art img { width:86%; height:86%; object-fit:contain; }
+.wl-art svg { display:block; }
+.wl-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px; }
+.wl-row { display:flex; align-items:center; gap:12px; }
+.wl-row > span:last-child { display:flex; flex-direction:column; min-width:0; }
+.wl-row strong { font:700 16px/22px "Figtree",sans-serif; color:var(--teal); }
+.wl-line { font:500 15px/21px "Figtree",sans-serif; color:var(--teal-soft); overflow-wrap:anywhere; }
+.wl-notice ul { margin:4px 0 0; padding:0; list-style:none; display:flex; gap:14px; flex-wrap:wrap; }
+.wl-notice li { display:flex; flex-direction:column; align-items:center; gap:2px; font:700 12px/16px "Figtree",sans-serif; color:var(--teal); }
+.rl { display:flex; gap:12px; align-items:flex-start; padding:12px; border:2px solid var(--stroke-primary); border-radius:var(--radius-md); background:var(--card); }
+.rl h3 { margin:0; font:800 16px/22px "Rubik",sans-serif; color:var(--teal); }
+.rl p { margin:2px 0 0; font:600 15px/21px "Figtree",sans-serif; color:var(--teal-soft); }
+.rl-link { align-self:flex-start; }
+.wc-body .rl { padding:8px; }
+.lf { display:flex; flex-direction:column; gap:6px; padding:12px; border:2px solid var(--stroke-primary); border-radius:var(--radius-md); background:var(--card); }
+.lf h2 { margin:0; font:800 17px/22px "Rubik",sans-serif; color:var(--teal); }
+.lf ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+.lf li { display:flex; gap:8px; align-items:center; font:600 15px/21px "Figtree",sans-serif; color:var(--teal); }
+.lf li svg { flex:none; color:var(--river); }
+.wj-eco { margin:0; display:flex; align-items:center; gap:8px; font:600 14px/20px "Figtree",sans-serif; color:var(--teal-soft); }
+.x-option .wl-art { margin-right:2px; }
+
+/* ===== Header / Watershed Selector ===== */
+.ws-sel { position:absolute; left:50%; top:0; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; gap:4px; height:44px; min-width:44px; max-width:calc(100% - 112px); padding:0 8px; font:600 17px/22px "Figtree",sans-serif; color:var(--teal); white-space:nowrap; }
+.ws-sel span { overflow:hidden; text-overflow:ellipsis; }
+.ws-sel:focus-visible { outline:3px solid var(--stroke-primary); outline-offset:-3px; border-radius:12px; }
+.x-topbar { position:relative; height:44px; flex:0 0 44px; display:flex; align-items:center; }
+.top-header .ws-sel { pointer-events:auto; }
+
+/* Today title under the centered river selector */
+.today-title { position:relative; z-index:12; margin:0; flex:0 0 auto; font:800 26px/30px "Rubik",sans-serif; color:var(--teal); text-align:center; pointer-events:none; }
+.today-title + .readout { margin-top:0; }
+
+/* What changed: floating overlay on Today */
+.wc-scrim { position:absolute; z-index:10; top:0; left:0; right:0; bottom:var(--nav-height); background:rgb(244 247 249 / 50%); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); animation:wc-fade 180ms ease-out; }
+@keyframes wc-fade { from { opacity:0; } to { opacity:1; } }
+.wc-float { z-index:11; max-height:calc(100% - var(--nav-height) - var(--safe-top) - 40px); overflow-y:auto; padding-bottom:4px; box-shadow:0 12px 32px rgb(33 78 115 / 24%); animation:x-sheet 220ms cubic-bezier(.2,.8,.2,1); }
+.wc-float .wc-body { padding:0 18px 14px; gap:10px; }
+.wc-float .wc-head { padding:8px 18px; }
+@media (prefers-reduced-motion: reduce) { .wc-scrim, .wc-float { animation:none; } }
+.today-title { margin-bottom:-1px; }
+
+/* Sticky period control floats above content: glass layer behind, crisp control on top */
+.x-period-sticky button::before { content:""; position:absolute; z-index:-1; inset:-12px; border-radius:calc(var(--radius-pill) + 12px); background:rgb(244 247 249 / 62%); -webkit-backdrop-filter:blur(15px); backdrop-filter:blur(15px); pointer-events:none; }
+
+/* Today: Water Journey card + secondary links inside What changed */
+.wj-today { position:absolute; z-index:9; left:var(--side-padding); right:var(--side-padding); bottom:calc(var(--nav-height) + 42px); min-height:60px; display:flex; align-items:center; gap:12px; padding:8px 14px; text-align:left; color:var(--teal); border:var(--stroke-w) solid var(--stroke-primary); border-radius:var(--radius-md); background:var(--card); }
+.wj-today-icon { flex:none; width:36px; height:36px; display:grid; place-items:center; border:2px solid var(--stroke-primary); border-radius:50%; color:var(--river); }
+.wj-today-text { flex:1; min-width:0; display:flex; flex-direction:column; }
+.wj-today-text strong { font:800 16px/20px "Figtree",sans-serif; }
+.wj-today-text small { font:600 13px/17px "Figtree",sans-serif; color:var(--teal-soft); overflow-wrap:anywhere; }
+.wc-links { display:flex; flex-direction:column; gap:6px; margin-top:4px; }
+.wc-links button { display:flex; align-items:center; gap:10px; min-height:48px; padding:6px 10px; text-align:left; color:var(--teal); border:2px solid var(--stroke-primary); border-radius:var(--radius-sm); background:transparent; }
+.wc-links button span { flex:1; display:flex; flex-direction:column; min-width:0; }
+.wc-links strong { font:800 15px/19px "Figtree",sans-serif; }
+.wc-links small { font:600 12.5px/16px "Figtree",sans-serif; color:var(--teal-soft); }
+.wc-overall strong { font:700 15px/21px "Figtree",sans-serif; }
+
+/* Today: What changed? and Water Journey are equal siblings (same size, structure and type) */
+.wc-head > span.wc-icon, .wj-today-icon { flex:none; width:36px; height:36px; display:grid; place-items:center; border:2px solid var(--stroke-primary); border-radius:50%; color:var(--river); }
+.wc-head > span.wc-text { display:flex; flex-direction:column; min-width:0; flex:1; }
+.wc-head > .wc-text strong, .wj-today-text strong { font:800 16px/20px "Figtree",sans-serif; }
+.wc-head { gap:12px; }
+.wc-today { display:flex; flex-direction:column; min-height:60px; }
+.wc-today .wc-head { flex:1; padding:8px 14px; }
+.wc-today:not(.wc-float) { box-sizing:border-box; }
+.wj-today { box-sizing:border-box; }
+.ev-snapshot { color:var(--teal); }
+
+/* Navigation / Back: one position for every screen. A flow header (no river selector) still gets its own top row,
+   so the eyebrow and title start below the Back button and align with the content column. */
+.x-topbar { margin-bottom: 8px; }
+.x-topbar .x-back { margin-left: 0; }
+.x-topbar + .x-header { margin-top: 4px; }
+
+/* Contextual Map Link: small text link, 44px touch area, never a filled button */
+.ctx-map-link { gap:7px; font:700 15px/20px "Figtree",sans-serif; }
+.ctx-map-link svg { flex:none; display:block; }
+
+/* What changed: Technical Details is the stronger action, the map action is secondary */
+.wc-links button:not(.wc-sec) { border-width:2px; }
+.wc-links button.wc-sec { border-width:1.5px; border-color:rgb(33 78 115 / 60%); }
+/* Explore opened from the map action: monitoring stations for the shown conditions stand out, everything else recedes */
+.ex-rel { display:inline-grid; place-items:center; padding:2px; border-radius:50%; background:rgb(244 247 249 / 85%); box-shadow:0 0 0 2px var(--ink); }
+.ex-unrel { display:inline-grid; opacity:.35; }
+
+/* Data source header: map button + heading as one group */
+.td-source-head { display:flex; align-items:center; gap:8px; }
+.td-source-head h2 { margin:0; }
+.ctx-src-map { width:44px; height:44px; background:var(--card); border:2px solid var(--ink); color:var(--ink); }
+
+/* Data source: the map button belongs to the source row, not the heading */
+.td-source-row { display:flex; align-items:center; gap:8px; max-width:100%; }
+.td-source-row .ds-source { flex:0 1 auto; min-width:0; }
+.td-source-head { display:contents; }
+.ctx-src-map { position:relative; flex:0 0 44px; width:44px; height:44px; display:grid; place-items:center; border:0; background:transparent; color:var(--ink); border-radius:0; }
+.ctx-src-map::before { content:""; position:absolute; inset:4px; border:2px solid var(--ink); border-radius:50%; background:var(--card); }
+.ctx-src-map svg { position:relative; width:18px; height:18px; display:block; }
+.ctx-src-map:active { transform:translateY(2px); }

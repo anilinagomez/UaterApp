@@ -28,7 +28,7 @@ export const species: Record<SpeciesId, { name: string; group: Group; line: stri
   caddisfly: { name: "Caddisfly", group: "Insects", line: "Larvae may build small cases from stones, leaves, or twigs." },
 };
 
-const L = { stroke: "var(--stroke-primary)", strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+const L = { stroke: "var(--ill-line)", strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 function Drawing({ id }: { id: SpeciesId }) {
   switch (id) {
@@ -37,7 +37,7 @@ function Drawing({ id }: { id: SpeciesId }) {
         <path d="M16 46Q7 50 11 56L23 54Q27 50 24 46Z" fill="#8fa66a" /><path d="M48 46Q57 50 53 56L41 54Q37 50 40 46Z" fill="#8fa66a" />
         <ellipse cx="32" cy="39" rx="17" ry="13" fill="#9bb07a" /><ellipse cx="32" cy="29" rx="14" ry="10" fill="#9bb07a" />
         <circle cx="24" cy="21" r="5.5" fill="#d6dfae" /><circle cx="40" cy="21" r="5.5" fill="#d6dfae" />
-        <circle cx="24" cy="21" r="1.8" fill="var(--stroke-primary)" stroke="none" /><circle cx="40" cy="21" r="1.8" fill="var(--stroke-primary)" stroke="none" />
+        <circle cx="24" cy="21" r="1.8" fill="var(--ill-line)" stroke="none" /><circle cx="40" cy="21" r="1.8" fill="var(--ill-line)" stroke="none" />
         <path d="M24 33Q32 37 40 33" fill="none" /></g>);
     case "dragonfly":
       return (<g {...L}>

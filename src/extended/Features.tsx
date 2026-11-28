@@ -9,7 +9,7 @@ import { PeriodMenu, PeriodSelector, StickyPeriod } from "./PeriodControl";
 import { GW_LAST_OBS, REF, aggregationFor, buildPoints, fmtDate, gwLatest, gwPoints, periodFor, periodLabel, rainFlowPoints, rangeText, TYPICAL_RIVER_CFS } from "./period";
 import { alertCategories, layerInfo, monCatOf, spots, whyHereByMission, whyHereBySpot, whyText, type Layer, type MonCat, type Spot, type WhyReason } from "./data";
 import { projects as projectList } from "./projectsData";
-import { ChartCard, ChartGrid, ChartShell, DataActions, DateCursor, InteractionHint, SegmentedControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalLabel, TypicalMarker, TYPICAL_GUTTER, linePts, Takeaway, XAxisLabels, YAxisLabels, ct, gapPath, niceMax, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
+import { ChartCard, ChartGrid, ChartShell, DataActions, DateCursor, InteractionHint, SegmentedControl, ModeControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalLabel, TypicalMarker, PlotHeader, UNIT_FULL, UNIT_SHORT, COND_TEXT, condKeyOf, TYPICAL_GUTTER, GUTTER_L, GUTTER_R, GUTTER_R_DUAL, linePts, Takeaway, XAxisLabels, YAxisLabels, ct, gapPath, niceMax, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
 import { WildlifeArt, type SpeciesId } from "./Wildlife";
 import { RealDataPanel } from "./RealData";
 import { stationReading } from "../data/conditions";
@@ -489,7 +489,7 @@ export const sigMeta: Record<Signal, { label: string; color: string; tone: "prim
   rain: { label: "Rainfall", color: ct.rain, tone: "rain" },
   river: { label: "River flow", color: ct.primary, tone: "primary" },
   ground: { label: "Groundwater", color: ct.groundwater, tone: "earth" },
-  demand: { label: "Municipal water use", color: ct.comparison, tone: "comparison" },
+  demand: { label: "Water use", color: ct.comparison, tone: "comparison" },
 };
 export const detailRoute: Record<string, string> = { "river-rain": "rain-response", "rain-river": "rain-response", "river-ground": "gw-river", "ground-river": "gw-river", "river-demand": "demand", "demand-river": "demand" };
 export const options: Record<Signal, Signal[]> = { river: ["rain", "ground", "demand"], ground: ["river", "rain"], rain: ["river", "ground"], demand: ["river"] };
@@ -563,8 +563,8 @@ export function CompareSignals({ id }: { id: string }) {
       {agg === "single" ? (
         <ChartShell subtitle="Compared with typical (% of typical)" state="empty" emptyTitle="Not enough data for a trend in Today view." emptyBody={<button className="x-btn" onClick={() => s.setPeriod(periodFor("30d"))}>View past 30 days</button>} />
       ) : (
-        <ChartShell subtitle={mode === "norm" ? "Compared with typical · each signal as % of its own typical level" : `${A.label} (${sigUnit[a]}) and ${B.label} (${sigUnit[b]}), each on its own scale`} context="multi"
-          controls={<SegmentedControl label="Scale" value={mode} onChange={(v) => s.setPrefs({ mode: v })} options={[{ id: "norm", label: "Compared with typical" }, { id: "actual", label: "Actual values" }]} />}
+        <ChartShell context="multi" scaleNote={mode === "norm" ? "Compared with typical · each signal as % of its own typical level" : `${A.label} (${sigUnit[a]}) and ${B.label} (${sigUnit[b]}), each on its own scale`}
+          controls={<ModeControl value={mode} onChange={(v) => s.setPrefs({ mode: v })} />}
           plot={<><CompareChart mode={mode} aa={aa} ab={ab} ua={sigUnit[a]} ub={sigUnit[b]} pts={pts} va={va} vb={vb} A={A} B={B} idx={idx ?? N - 1} setIdx={setIdx} loading={s.periodLoading} /><InteractionHint /></>}
           summary={<SelectedSummary date={pts[at].from === pts[at].to ? fmtDate(pts[at].from) : pts[at].label}
             items={mode === "norm"
@@ -607,13 +607,14 @@ function CompareChart({ mode, aa, ab, ua, ub, pts, va, vb, A, B, idx, setIdx, lo
   const { ref, w } = useChartWidth();
   const N = pts.length;
   const norm = mode === "norm";
-  const H = 274, L = TYPICAL_GUTTER, R = 54, T = norm ? 14 : 34, Bm = 38; // R is fixed so switching modes never moves the plot
+  const H = 240, L = norm ? TYPICAL_GUTTER : GUTTER_L, R = norm ? GUTTER_R : GUTTER_R_DUAL, T = norm ? 14 : 34, Bm = 38; // R is fixed so switching modes never moves the plot
   const plotW = w - L - R, plotH = H - T - Bm;
   const maxA = niceMax(Math.max(0.01, ...aa.map((v) => v ?? 0)) * 1.1), maxB = niceMax(Math.max(0.01, ...ab.map((v) => v ?? 0)) * 1.1);
   const max = 140;
   const x = (i: number) => L + (i / Math.max(1, N - 1)) * plotW;
   const y = (v: number) => T + (1 - v / max) * plotH;
-  const yA = (v: number) => T + (1 - v / maxA) * plotH, yB = (v: number) => T + (1 - v / maxB) * plotH;
+  // Groundwater depth is inverted: smaller depth (nearer the surface) sits higher.
+  const yA = (v: number) => (A.label === "Groundwater" ? T + (v / maxA) * plotH : T + (1 - v / maxA) * plotH), yB = (v: number) => (B.label === "Groundwater" ? T + (v / maxB) * plotH : T + (1 - v / maxB) * plotH);
   const ticks = norm ? [0, 50, 140] : [0, 50, 100, 140];
   const fr = [0, 0.5, 1];
   const lastOf = (v: (number | null)[]) => { for (let i = v.length - 1; i >= 0; i--) if (v[i] !== null) return v[i] as number; return 0; };
@@ -629,17 +630,17 @@ function CompareChart({ mode, aa, ab, ua, ub, pts, va, vb, A, B, idx, setIdx, lo
           <path d={`M${L} ${y(100)}H${w - R}`} stroke={ct.reference} strokeWidth={ct.referenceLine} strokeDasharray="6 5" />
           <TypicalMarker y={y(100)} L={L} />
         </>) : (<>
-          <text x={L} y={16} fontSize="12" fontWeight="800" fill={A.color === ct.rain ? "#23749F" : "var(--teal)"}>{ua}</text>
-          <text x={w - R} y={16} textAnchor="end" fontSize="12" fontWeight="800" fill="var(--teal)">{ub}</text>
+          <PlotHeader x={0} y={16} names={[{ name: A.label, color: COND_TEXT[condKeyOf(A.label)] }]} unit={UNIT_SHORT[condKeyOf(A.label)]} />
+          <PlotHeader x={w - R} y={16} anchor="end" names={[{ name: B.label, color: COND_TEXT[condKeyOf(B.label)] }]} unit={UNIT_SHORT[condKeyOf(B.label)]} />
           <ChartGrid ticks={fr.map((f) => f * maxA)} y={yA} x1={L} x2={w - R} />
-          <YAxisLabels edge={0} ticks={fr.map((f) => f * maxA)} y={yA} x={L} fmt={(v) => String(Math.round(v * 100) / 100)} />
-          <YAxisLabels id="Y axis / right" side="right" ticks={fr.map((f) => f * maxB)} y={yB} x={w - R} fmt={(v) => String(Math.round(v * 100) / 100)} />
+          <YAxisLabels edge={0} ticks={fr.map((f) => f * maxA)} y={yA} x={L} fmt={(v) => String(Math.round(v * 100) / 100)} color={COND_TEXT[condKeyOf(A.label)]} />
+          <YAxisLabels id="Y axis / right" side="right" ticks={fr.map((f) => f * maxB)} y={yB} x={w - R} fmt={(v) => String(Math.round(v * 100) / 100)} color={COND_TEXT[condKeyOf(B.label)]} />
         </>)}
         <XAxisLabels center idxs={xTickIndexes(N)} x={x} labels={(i) => pts[i].axis} y={T + plotH + 18} last={N - 1} hide={(px0) => idx !== null && Math.abs(px0 - x(idx!)) < 46} />
         {(() => { const bw = Math.max(2, Math.min(10, (plotW / N) * 0.5)); const bars = (vals: (number | null)[], ys: (v: number) => number, color: string) => (<g id="Series / Rainfall">{vals.map((v, i) => v !== null && v > 0 && <rect key={i} x={x(i) - bw / 2} width={bw} y={ys(v)} height={ys(0) - ys(v)} rx="1" fill={i === idx ? "var(--rain)" : color} stroke={i === idx ? ct.selected : "none"} strokeWidth="1.5" />)}</g>); const line = (vals: (number | null)[], ys: (v: number) => number, color: string, dash?: string) => <path d={gapPath(vals, x, ys)} fill="none" stroke={color} strokeWidth={ct.linePrimary} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={dash} />; return (<>{A.label === "Rainfall" && !norm ? bars(norm ? va : aa, norm ? y : yA, A.color) : line(norm ? va : aa, norm ? y : yA, A.color)}{B.label === "Rainfall" && !norm ? bars(norm ? vb : ab, norm ? y : yB, B.color) : line(norm ? vb : ab, norm ? y : yB, B.color, "1 0")}</>); })()}
-        <SeriesLabel x={w - R - 2} y={ya + (aUp ? -9 : 17)} color="var(--teal)">{A.label}</SeriesLabel>
-        <SeriesLabel x={w - R - 2} y={yb + (aUp ? 17 : -9)} color="var(--teal)">{B.label}</SeriesLabel>
-        {idx !== null && <DateCursor x={x(idx)} top={T} bottom={T + plotH} chip={{ label: pts[idx].axis }} bounds={[0, w]} />}
+        {norm && <SeriesLabel x={w - R - 2} y={ya + (aUp ? -9 : 17)} color="var(--teal)">{A.label}</SeriesLabel>}
+        {norm && <SeriesLabel x={w - R - 2} y={yb + (aUp ? 17 : -9)} color="var(--teal)">{B.label}</SeriesLabel>}
+        {idx !== null && <DateCursor x={x(idx)} top={T} bottom={T + plotH} chip={{ label: pts[idx].axis }} bounds={[L, w - Math.max(0, R - GUTTER_R)]} />}
         {idx !== null && !(A.label === "Rainfall" && !norm) && (norm ? va[idx] !== null : aa[idx] !== null) && <SelectedMarker cx={x(idx)} cy={norm ? y(va[idx] as number) : yA(aa[idx] as number)} color={A.color} />}
         {idx !== null && !(B.label === "Rainfall" && !norm) && (norm ? vb[idx] !== null : ab[idx] !== null) && <SelectedMarker shape="diamond" cx={x(idx)} cy={norm ? y(vb[idx] as number) : yB(ab[idx] as number)} color={B.color} />}
       </svg>

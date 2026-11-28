@@ -28,7 +28,7 @@ function QualityTech() {
   return (
     <Screen>
       <StickyPeriod period={p} onOpen={() => setMenu(true)} target="period-main" />
-      <Header title="Water quality" eyebrow="TECHNICAL DETAILS" onBack />
+      <Header title="Water quality" eyebrow="Technical details" onBack />
       <p className="x-lead">Water quality describes what is in the river and how it is changing. It varies by location and by what is being measured.</p>
       <p className="x-chip-line">
         <StateChip kind="unavailable" />
@@ -60,12 +60,14 @@ function QualityTech() {
         <p className="x-muted">Each parameter is shown on its own. Different parameters use different units and are not combined on one chart.</p>
       </section>
 
+      <div className="td-acc">
       <Disclosure summary="Prototype: how reference bands will look">
         <p className="x-muted">Layout preview only. This is not a reading or a conclusion.</p>
         <ReferenceBand parameter="Dissolved oxygen" value={7.2} unit="mg/L" band={[6, 9]} bandType="Ecological reference" status="Layout example only" min={0} max={12} evidence={<p className="x-muted">Each band names what it means: regulatory limit, public-health guideline, ecological reference, typical range or organization target. A band is never labeled simply “safe”.</p>} />
       </Disclosure>
 
       <EvidencePanel rows={ev.rows} gaps={ev.gaps} method="Water-quality parameters are measured in the field or in a lab and compared with official criteria. No method is connected in this prototype." />
+      </div>
 
       <div className="td-end"><MapLink onClick={() => { s.setLayer("quality"); s.setMode("Conditions"); s.push({ name: "explore" }); }} /></div>
       {menu && <PeriodMenu period={p} onSelect={s.setPeriod} onClose={() => setMenu(false)} />}

@@ -1,7 +1,7 @@
 import "./techDetails.css";
 import { useEffect, useState } from "react";
 import { Disclosure, Header, Screen, useStore } from "./core";
-import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SampleNotice, SegmentedControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalLabel, TypicalMarker, TYPICAL_GUTTER, linePts, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
+import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SampleNotice, SegmentedControl, ModeControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalLabel, TypicalMarker, PlotHeader, UNIT_SHORT, COND_TEXT, TYPICAL_GUTTER, GUTTER_L, GUTTER_R, linePts, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, selectionHandlers, useChartWidth, xTickIndexes } from "../design-system/charts";
 import { aggregationFor, aggregationLabel, buildPoints, fmtDate, meanOf, periodContext, periodFor, periodLabel, rangeText, type Point } from "./period";
 
 const TYPICAL_RIVER_CFS = 90;
@@ -30,7 +30,7 @@ type Mode = "norm" | "actual";
 function Chart({ data, mode, showDemand, showTypical, idx, setIdx, loading }: { data: Point[]; mode: Mode; showDemand: boolean; showTypical: boolean; idx: number | null; setIdx: (i: number | null) => void; loading: boolean }) {
   const { ref, w } = useChartWidth();
   const N = data.length;
-  const H = 310, L = TYPICAL_GUTTER, R = 22, T = 24, B = 38;
+  const H = 262, L = mode === "norm" ? TYPICAL_GUTTER : GUTTER_L, R = GUTTER_R, T = mode === "norm" ? 24 : 44, B = 38;
   const max = mode === "norm" ? 140 : 120;
   const ticks = mode === "norm" ? [0, 25, 50, 75, 125] : [0, 30, 60, 90, 120]; // the Typical marker replaces the 100% tick
   const x = (i: number) => L + (i / (N - 1)) * (w - L - R);
@@ -47,7 +47,7 @@ function Chart({ data, mode, showDemand, showTypical, idx, setIdx, loading }: { 
   return (
     <ChartCard innerRef={ref} loading={loading}>
       <svg width={w} height={H} role="img"
-        aria-label={`Line chart, ${data[0].label} to ${last.label}. River flow ends at ${Math.round(last.river)}% of typical${showDemand ? `, municipal water use at ${Math.round(last.demand)}%` : ""}. A data table is available below.`}
+        aria-label={`Line chart, ${data[0].label} to ${last.label}. River flow ends at ${Math.round(last.river)}% of typical${showDemand ? `, water use at ${Math.round(last.demand)}%` : ""}. A data table is available below.`}
         {...selectionHandlers({ ref, L, plotW: w - L - R, N, idx, setIdx })}>
         <ChartGrid ticks={ticks} y={y} x1={L} x2={w - R} />
         <YAxisLabels edge={0} ticks={ticks} y={y} x={L} fmt={(t) => `${t}${mode === "norm" ? "%" : ""}`} />
@@ -58,11 +58,12 @@ function Chart({ data, mode, showDemand, showTypical, idx, setIdx, loading }: { 
         {showDemand && <path d={demandPath} fill="none" stroke={CORAL} strokeWidth={ct.lineSecondary} strokeLinejoin="round" strokeLinecap="round" />}
         {showTypical && mode === "norm" && <TypicalMarker y={typicalY} L={L} />}
         {showTypical && mode !== "norm" && <TypicalLabel text="Typical" y={typicalY} xMin={L} xMax={w - R} yMin={T} lines={[linePts(data.map(rv), x, y), ...(showDemand ? [linePts(data.map(dv), x, y)] : [])]} cursorX={a ? px : null} />}
-        <SeriesLabel x={w - R - 2} y={y(rv(last)) - 9} color={BLUE}>River flow</SeriesLabel>
-        {showDemand && <SeriesLabel x={w - R - 2} y={y(dv(last)) - 9} color="#A84F00">Municipal use</SeriesLabel>}
+        {mode === "norm" && <SeriesLabel x={w - R - 2} y={y(rv(last)) - 9} color={BLUE}>River flow</SeriesLabel>}
+        {mode === "norm" && showDemand && <SeriesLabel x={w - R - 2} y={y(dv(last)) - 9} color="var(--text-demand)">Water use</SeriesLabel>}
+        {mode !== "norm" && <PlotHeader x={0} y={22} names={[{ name: "River flow", color: COND_TEXT.river }, ...(showDemand ? [{ name: "Water use", color: COND_TEXT.demand }] : [])]} unit={UNIT_SHORT.river} />}
         {a && (
           <g id="Selected date">
-            <DateCursor x={px} top={T} bottom={H - B} chip={{ label: a.axis }} bounds={[0, w]} />
+            <DateCursor x={px} top={T} bottom={H - B} chip={{ label: a.axis }} bounds={[L, w - Math.max(0, R - GUTTER_R)]} />
             <SelectedMarker cx={px} cy={y(rv(a))} color={BLUE} />
             {showDemand && <SelectedMarker shape="diamond" cx={px} cy={y(dv(a))} color={CORAL} />}
           </g>
@@ -88,7 +89,7 @@ export function Demand() {
   const typical = mode === "norm" ? true : showTypical;
   const rangeStr = rangeText(p);
 
-  const header = <Header title="River flow & municipal water use" onBack />;
+  const header = <Header title="River flow & water use" onBack />;
   const period = <ViewingPeriod label={periodLabel(p)} range={rangeStr} note={aggregationLabel[agg]} />;
 
   if (data.length < 3)
@@ -119,33 +120,33 @@ export function Demand() {
   return (
     <Screen><div className="td">
       {header}
-      <ChartShell context="compared" subtitle="Compared with seasonal typical (100%)" period={period}
-        controls={<SegmentedControl label="Scale" value={mode} onChange={(m) => s.setPrefs({ mode: m })} options={[{ id: "norm", label: "Compared with typical" }, { id: "actual", label: "Actual values" }]} />}
+      <ChartShell context="compared" period={period} scaleNote="Compared with seasonal typical (100%)"
+        controls={<ModeControl value={mode} onChange={(m) => s.setPrefs({ mode: m })} />}
         plot={<>
           <Chart data={data} mode={mode} showDemand={showDemand} showTypical={typical} idx={idx ?? data.length - 1} setIdx={setIdx} loading={s.periodLoading} />
-          <p className="x-sr" aria-live="polite">{at.label}: river flow {mode === "norm" ? `${Math.round(at.river)}% of typical` : `${at.riverCfs} cfs`}{showDemand ? `, municipal use ${mode === "norm" ? `${Math.round(at.demand)}% of typical` : `${at.demandCfs} cfs`}` : ""}.</p>
+          <p className="x-sr" aria-live="polite">{at.label}: river flow {mode === "norm" ? `${Math.round(at.river)}% of typical` : `${at.riverCfs} cfs`}{showDemand ? `, water use ${mode === "norm" ? `${Math.round(at.demand)}% of typical` : `${at.demandCfs} cfs`}` : ""}.</p>
         </>}
         summary={<SelectedSummary date={at.from === at.to ? fmtDate(at.from) : at.label}
-          items={[{ label: "River flow", value: fv(at.river, at.riverCfs), unit, tone: "primary" }, ...(showDemand ? [{ label: "Municipal use", value: fv(at.demand, at.demandCfs), unit, tone: "secondary" as const }] : [])]} />}
+          items={[{ label: "River flow", value: fv(at.river, at.riverCfs), unit, tone: "primary" }, ...(showDemand ? [{ label: "Water use", value: fv(at.demand, at.demandCfs), unit, tone: "secondary" as const }] : [])]} />}
         takeaway={<Takeaway caveat="These trends occur at the same time but do not show cause and effect.">
-          River flow stayed {dirWord(riverMean)} typical{showDemand ? <> while municipal use stayed {dirWord(demandMean)} typical</> : null}.
+          River flow stayed {dirWord(riverMean)} typical{showDemand ? <> while water use stayed {dirWord(demandMean)} typical</> : null}.
         </Takeaway>}
         hint={<InteractionHint />}
         options={<Disclosure summary="Chart options">
           <fieldset className="x-fieldset">
             <legend>Show series</legend>
             <label className="x-check"><input type="checkbox" checked disabled /> River flow <span className="x-muted">required</span></label>
-            <label className="x-check"><input type="checkbox" checked={showDemand} onChange={(e) => s.setPrefs({ showDemand: e.target.checked })} /> Municipal use</label>
+            <label className="x-check"><input type="checkbox" checked={showDemand} onChange={(e) => s.setPrefs({ showDemand: e.target.checked })} /> Water use</label>
             <label className="x-check"><input type="checkbox" checked={typical} disabled={mode === "norm"} onChange={(e) => s.setPrefs({ showTypical: e.target.checked })} /> Seasonal typical {mode === "norm" && <span className="x-muted">required</span>}</label>
           </fieldset>
         </Disclosure>}
         actions={<>
-          <DataActions tableOpen={table} onToggleTable={() => setTable((t) => !t)} onDownload={download} helper="Includes River Flow and Municipal Use data for the selected period." status={note} />
+          <DataActions tableOpen={table} onToggleTable={() => setTable((t) => !t)} onDownload={download} helper="Includes river flow and water use data for the selected period." status={note} />
           {table && (
             <div className="x-table-wrap">
               <table className="x-table">
-                <caption className="x-sr">River flow and municipal use, {rangeStr}, {aggregationLabel[agg]}, illustrative trend</caption>
-                <thead><tr><th scope="col">{agg === "daily" ? "Date" : agg === "weekly" ? "Week" : "Month"}</th><th scope="col">River flow (% typical)</th><th scope="col">Municipal use (% typical)</th><th scope="col">River (cfs)</th><th scope="col">Municipal (cfs, converted)</th></tr></thead>
+                <caption className="x-sr">River flow and water use, {rangeStr}, {aggregationLabel[agg]}, illustrative trend</caption>
+                <thead><tr><th scope="col">{agg === "daily" ? "Date" : agg === "weekly" ? "Week" : "Month"}</th><th scope="col">River flow (% typical)</th><th scope="col">Water use (% typical)</th><th scope="col">River (cfs)</th><th scope="col">Water use (cfs, converted)</th></tr></thead>
                 <tbody>{[...data].reverse().map((d) => (<tr key={d.from}><th scope="row">{agg === "weekly" ? `${fmtDate(d.from)} – ${fmtDate(d.to)}` : d.label}</th><td>{d.river}</td><td>{d.demand}</td><td>{d.riverCfs}</td><td>{d.demandCfs}</td></tr>))}</tbody>
               </table>
             </div>
@@ -154,7 +155,7 @@ export function Demand() {
         footer={<Disclosure summary="About this comparison">
           <ul className="x-bullets">
             <li>Each series is compared with its own seasonal baseline, so 100% means typical for the time of year. This lets two different quantities share one scale.</li>
-            <li>Actual values shows river flow in cubic feet per second (cfs). Municipal use is converted to cfs so it fits the same axis.</li>
+            <li>Actual values shows river flow in cubic feet per second (cfs). Water use is converted to cfs so it fits the same axis.</li>
             <li>The analysis period is chosen once on Technical Details. It is not the baseline period, which is not defined in this prototype.</li>
             <li>Both lines move together in time. That is a correlation and does not prove one causes the other. Rainfall, groundwater, season and other factors also affect river flow.</li>
             <li>All values are sample, illustrative data. Real sources and dates will show here once connected.</li>

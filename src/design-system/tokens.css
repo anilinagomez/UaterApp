@@ -2,6 +2,7 @@
 :root {
   /* Color */
   --stroke-primary: #123f4a; /* shared linework token: Dark Blue */
+  --ill-line: #123f4a; /* illustration linework: independent of the UI palette */
   --ink: var(--stroke-primary);
   --paper: #e8f7ff;
   --card: #e8f7ff;

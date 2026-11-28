@@ -136,10 +136,11 @@ export function DataSourceSection({ m, trend = true }: { m: Measurement; trend?:
 }
 
 /** One collapsed section for the methodology and the meaning of "typical". Replaces two separate expanded blocks. */
-export function ComparisonHelp({ m }: { m: Measurement }) {
+export function ComparisonHelp({ m, scale }: { m: Measurement; scale?: string }) {
   const what = m.condition === "rain" ? "rainfall" : m.condition === "river" ? "river flow" : "groundwater";
   return (
     <Disclosure summary="How this comparison works">
+      {scale && <p>{scale}</p>}
       <p>100% represents the typical {what} condition for this time of year. Values are compared with the historical record for this {m.condition === "river" ? "gauge" : m.condition === "rain" ? "station" : "monitoring well"}.</p>
       <p>{m.typicalNote}</p>
     </Disclosure>

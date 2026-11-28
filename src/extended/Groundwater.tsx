@@ -6,12 +6,12 @@ import { PeriodMenu, PeriodSelector, StickyPeriod } from "./PeriodControl";
 import "./techDetails.css";
 import { EvidencePanel, evidenceFor } from "./Evidence";
 import { tech } from "./data";
-import { SeasonalContext, WaterJourneyCta } from "./Features";
-import { CompareControls, DetailedLink, MultiPanel, useCompare } from "./MultiCompare";
+import { SeasonalContext } from "./Features";
+import { ConditionChain, CompareModeControl, CompareWith, MultiPanel, useCompare } from "./MultiCompare";
 import { EvidenceStatus } from "./summary";
 import { useT } from "./shared";
 import { RiverLife } from "./Wildlife";
-import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SegmentedControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalMarker, TYPICAL_GUTTER, linePts, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, selectionHandlers, useChartWidth } from "../design-system/charts";
+import { ChartCard, ChartGrid, ChartLegend, ChartShell, DataActions, DateCursor, InteractionHint, SegmentedControl, SelectedMarker, SelectedSummary, SeriesLabel, TypicalMarker, PlotHeader, UNIT_SHORT, COND_TEXT, TYPICAL_GUTTER, GUTTER_L, GUTTER_R, linePts, Takeaway, ViewingPeriod, XAxisLabels, YAxisLabels, ct, gapPath, selectionHandlers, useChartWidth } from "../design-system/charts";
 import { GW_LAST_OBS, RANGE_DEEP, RANGE_SHALLOW, aggregationFor, fmtDate, gwAnalysis, gwCondition, gwLatest, gwPoints, periodContext, periodFor, periodLabel, rangeText, REF, type GwPoint } from "./period";
 
 const BLUE = ct.primary;
@@ -26,7 +26,7 @@ const condOf = (d: GwPoint) => (d.observed === null ? null : Math.round(Math.max
 function NormChart({ data, idx, setIdx, loading }: { data: GwPoint[]; idx: number | null; setIdx: (i: number | null) => void; loading: boolean }) {
   const { ref, w } = useChartWidth();
   const N = data.length;
-  const H = 386, L = TYPICAL_GUTTER, R = 22, T = 44, B = 38;
+  const H = 330, L = TYPICAL_GUTTER, R = GUTTER_R, T = 44, B = 38;
   const plotW = w - L - R, plotH = H - T - B;
   const x = (i: number) => L + (i / Math.max(1, N - 1)) * plotW;
   const y = (v: number) => T + (1 - v / 140) * plotH;
@@ -50,7 +50,7 @@ function NormChart({ data, idx, setIdx, loading }: { data: GwPoint[]; idx: numbe
         {lastI >= 0 && <SeriesLabel x={Math.min(x(lastI), w - R - 4)} y={y(vals[lastI] as number) + 20} anchor="end" color={ct.primary}>Groundwater</SeriesLabel>}
         {a && (
           <g id="Selected date">
-            <DateCursor x={px} top={T - 10} bottom={T + plotH} chip={{ label: a.axis }} bounds={[0, w]} />
+            <DateCursor x={px} top={T - 10} bottom={T + plotH} chip={{ label: a.axis }} bounds={[L, w - Math.max(0, R - GUTTER_R)]} />
             {condOf(a) !== null ? <SelectedMarker cx={px} cy={y(condOf(a) as number)} color={ct.primary} /> : <SeriesLabel x={px < w / 2 ? px + 6 : px - 6} y={T + 12} anchor={px < w / 2 ? "start" : "end"} color="var(--teal-soft)">No observation</SeriesLabel>}
           </g>
         )}
@@ -62,7 +62,7 @@ function NormChart({ data, idx, setIdx, loading }: { data: GwPoint[]; idx: numbe
 function Chart({ data, agg, idx, setIdx, loading }: { data: GwPoint[]; agg: keyof typeof gwAgg; idx: number | null; setIdx: (i: number | null) => void; loading: boolean }) {
   const { ref, w } = useChartWidth();
   const N = data.length;
-  const H = 386, L = TYPICAL_GUTTER, R = 22, T = 44, B = 38;
+  const H = 330, L = GUTTER_L, R = GUTTER_R, T = 44, B = 38; // actual values: a narrow gutter, the plot gets the width
   const vals = data.flatMap((d) => [d.lo, d.hi, ...(d.observed !== null ? [d.observed] : [])]);
   const min = Math.floor((Math.min(...vals) - 0.4) / 2) * 2, max = Math.ceil((Math.max(...vals) + 0.4) / 2) * 2;
   const step = max - min > 12 ? 4 : 2;
@@ -87,16 +87,11 @@ function Chart({ data, agg, idx, setIdx, loading }: { data: GwPoint[]; agg: keyo
       <svg width={w} height={H} role="img"
         aria-label={`Groundwater depth below land surface, ${data[0].label} to ${data[N - 1].label}. Observed water table, dashed typical water table, shaded typical seasonal range. A data table is available below. Chart points are explored by touch, pointer or the left and right arrow keys.`}
         {...selectionHandlers({ ref, L, plotW, N, idx, setIdx })}>
-        <text x={L + 112} y={T - 17} fontSize="11" fontWeight="800" fill="var(--teal-soft)">ft below ground</text>
+        <PlotHeader x={0} y={16} names={[{ name: "Groundwater", color: COND_TEXT.ground }]} unit={UNIT_SHORT.ground} />
         <ChartGrid ticks={ticks} y={y} x1={L} x2={w - R} />
-        <YAxisLabels ticks={ticks} y={y} x={L} />
-        <text x={w - R} y={T - 16} textAnchor="end" fontSize="11" fontWeight="800" fill="var(--teal-soft)">Closer to surface ↑</text>
+        <YAxisLabels ticks={ticks} y={y} x={L} color={COND_TEXT.ground} />
+        <text x={w - R} y={T - 10} textAnchor="end" fontSize="11" fontWeight="700" fill="var(--teal-soft)">Closer to surface ↑</text>
         <text x={w - R - 4} y={T + plotH - 6} textAnchor="end" fontSize="11" fontWeight="800" fill="var(--teal-soft)" stroke={ct.surface} strokeWidth="3" paintOrder="stroke">Deeper below ground ↓</text>
-        <g id="Land surface">
-          <path d={`M${L} ${T - 10}H${w - R}`} stroke="var(--stroke-primary)" strokeWidth="2" />
-          <rect x={L + 2} y={T - 30} width="104" height="18" rx="9" fill={ct.surface} stroke="var(--stroke-primary)" strokeWidth="1.5" />
-          <text x={L + 54} y={T - 17} textAnchor="middle" fontSize="11" fontWeight="800" fill="#7A5A28">Land surface ↑</text>
-        </g>
         <path d={band} fill={ct.range} />
         <path d={typ} fill="none" stroke={ct.referenceDark} strokeWidth={ct.referenceLine} strokeDasharray="6 5" />
         <path d={gapPath(data.map((d) => d.observed), x, y)} fill="none" stroke={ct.primary} strokeWidth={ct.linePrimary} strokeLinejoin="round" strokeLinecap="round" />
@@ -106,7 +101,7 @@ function Chart({ data, agg, idx, setIdx, loading }: { data: GwPoint[]; agg: keyo
         <XAxisLabels center idxs={xi} x={x} y={T + plotH + 18} last={N - 1} labels={(i) => data[i].axis} hide={(px0) => !!a && Math.abs(px0 - px) < 46} />
         {a && (
           <g id="Selected date">
-            <DateCursor x={px} top={T - 10} bottom={T + plotH} chip={{ label: a.axis }} bounds={[0, w]} />
+            <DateCursor x={px} top={T - 10} bottom={T + plotH} chip={{ label: a.axis }} bounds={[L, w - Math.max(0, R - GUTTER_R)]} />
             {a.observed !== null ? (
               <>
                 <SelectedMarker cx={px} cy={y(a.observed)} color={ct.primary} />
@@ -237,30 +232,32 @@ export function GroundwaterTech() {
     const isLatest = sel === lastObs;
     const patternTitle = p.id === "30d" ? "30-day pattern" : `${periodLabel(p)} pattern`;
     if (cmp.list.length)
-      return <MultiPanel primary="ground" list={cmp.list} idx={idx} setIdx={setIdx} methodNote={(() => { const g = measurementFor(watershedOf(s.river), "ground"); return <p>{g.typicalNote}</p>; })()}
-        controls={<CompareControls primary="ground" list={cmp.list} toggle={cmp.toggle} />}
+      return <MultiPanel primary="ground" list={cmp.list} idx={idx} setIdx={setIdx} title={title} layout={cmp.layout} setLayout={cmp.setLayout} eco={cmp.eco} setEco={cmp.setEco} methodNote={(() => { const g = measurementFor(watershedOf(s.river), "ground"); return <p>{g.typicalNote}</p>; })()}
+        controls={<CompareModeControl list={cmp.list} />}
+        compareWith={<CompareWith primary="ground" list={cmp.list} toggle={cmp.toggle} />}
         extra={<section className="x-block" aria-labelledby="gw-why">
             <h2 id="gw-why">Why it matters</h2>
             <p>Deeper groundwater can leave less water available to feed rivers and wells between rain events.</p>
             <p className="ch-helper">A monitoring well represents one location, not groundwater everywhere in the watershed.</p>
           </section>} />;
     return (
-      <ChartShell context="multi" title={title} titleAs="h2" subtitle={mode === "norm" ? "Compared with seasonal typical (100%)" : sub}
-        controls={<CompareControls primary="ground" list={cmp.list} toggle={cmp.toggle} />}
+      <ChartShell context="multi"
+        controls={<CompareModeControl list={cmp.list} info={sub} />}
         plot={<>
           {mode === "norm" ? <NormChart data={data} idx={idx ?? data.indexOf(lastObs)} setIdx={setIdx} loading={s.periodLoading} /> : <Chart data={data} agg={agg} idx={idx ?? data.indexOf(lastObs)} setIdx={setIdx} loading={s.periodLoading} />}
           <p className="x-sr" aria-live="polite">{sel.label}: observed {sel.observed !== null ? `${sel.observed.toFixed(1)} feet below ground` : "no observation"}, typical {sel.typical.toFixed(1)} feet below ground{df !== null ? `, ${Math.abs(df).toFixed(1)} feet ${df > 0 ? "deeper" : "shallower"} than typical` : ""}.</p>
           <InteractionHint />
+          <CompareWith primary="ground" list={cmp.list} toggle={cmp.toggle} />
           {mode === "actual" && <ChartLegend hideOnMobile items={[{ kind: "line", color: ct.primary, label: "Observed water table" }, { kind: "dashed", color: ct.referenceDark, label: "Typical water table" }, { kind: "range", label: "Typical seasonal range" }]} />}
         </>}
-        summary={<SelectedSummary date={sel.from === sel.to ? fmtDate(sel.from) : sel.label}
+        summary={<SelectedSummary reserveNote={mode === "norm" ? 32 : 40} date={sel.from === sel.to ? fmtDate(sel.from) : sel.label}
           items={mode === "norm"
             ? [{ label: "Groundwater condition", value: condOf(sel) === null ? "No observation" : `${Math.round(condOf(sel) as number)}%`, unit: "of typical", tone: "primary", missing: sel.observed === null }]
             : [
               { label: "Observed", value: sel.observed !== null ? sel.observed.toFixed(1) : "No observation", unit: "ft below ground", tone: "primary", missing: sel.observed === null },
               { label: "Typical", value: sel.typical.toFixed(1), unit: "ft below ground", tone: "neutral" },
             ]}
-          note={mode === "norm" ? (condOf(sel) === null ? undefined : (() => { const c = Math.round(condOf(sel) as number); return <span className={`x-chip ${c < 95 ? "x-chip-warn" : "x-chip-ok"}`}>{c < 95 ? `${100 - c}% below typical` : c > 105 ? `${c - 100}% above typical` : "Typical"}</span>; })()) : <>{df !== null ? <><b>{Math.abs(df).toFixed(1)} ft {df > 0 ? "deeper" : df < 0 ? "shallower" : "same as"} than typical</b></> : null}{isLatest && sel.observed !== null ? <span className="ch-helper"> · Latest observation, data delayed</span> : null}</>} />}
+          note={mode === "norm" ? (condOf(sel) === null ? undefined : (() => { const c = Math.round(condOf(sel) as number); return <span className={`x-chip ${c < 95 ? "x-chip-warn" : "x-chip-ok"}`}>{c < 95 ? `${100 - c}% below typical` : c > 105 ? `${c - 100}% above typical` : "Typical"}</span>; })()) : <>{df !== null ? <><b>{Math.abs(df).toFixed(1)} ft {df > 0 ? "deeper" : df < 0 ? "shallower" : "same as"} than typical</b></> : null}{isLatest && sel.observed !== null && GW_LAST_OBS < REF ? <span className="gw-delay"> · Delayed data</span> : null}</>} />}
         takeaway={analysis ? <Takeaway title={patternTitle}>{gwTrendText(analysis.trend, latest.condition)}</Takeaway> : <p className="ch-helper">Fewer than three observations fall in this period, so no trend is stated.</p>}
         options={
           <section className="x-block" aria-labelledby="gw-why">
@@ -302,7 +299,7 @@ export function GroundwaterTech() {
     <Screen>
       <StickyPeriod period={p} onOpen={() => setMenu(true)} target="period-main" />
       <div className="td">
-      <Header title="Groundwater" eyebrow="TECHNICAL DETAILS" onBack />
+      <Header title="Groundwater" eyebrow="Technical details" onBack />
       {unavail ? (
         <section className="x-card" role="status" aria-label="Groundwater unavailable">
           <p className="x-eyebrow">Current condition</p>
@@ -321,21 +318,20 @@ export function GroundwaterTech() {
       {!unavail && <RiverLife kind="groundwater" />}
       {!unavail && <SeasonalContext measure="ground" />}
 
+      <div className="td-acc">
       {!unavail && (
         <Disclosure summary="How groundwater depth is measured">
           <DepthMeaning pct={pct} />
         </Disclosure>
       )}
-
-      {!unavail && <WaterJourneyCta stage="ground" label="See how groundwater connects to the river →" />}
-
-      {!unavail && !cmp.list.length && <ComparisonHelp m={measurementFor(watershedOf(s.river), "ground")} />}
+      {!unavail && !cmp.list.length && <ComparisonHelp m={measurementFor(watershedOf(s.river), "ground")} scale={mode === "norm" ? "Compared with seasonal typical (100%)" : sub} />}
       <span id="evidence-anchor" className="x-anchor" />
       <EvidencePanel k={evKey} open={evOpen} rows={ev.rows} gaps={ev.gaps} method={tech.ground.method} />
+      </div>
 
       {!unavail && <DataSourceSection m={measurementFor(watershedOf(s.river), "ground")} />}
 
-      <DetailedLink primary="ground" list={cmp.list} />
+      {!unavail && <ConditionChain current="ground" />}
 
       {testing && (
         <Disclosure summary="Prototype state (testing only)">

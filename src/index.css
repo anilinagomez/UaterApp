@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik:wght@800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Rubik:wght@700;800&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -243,14 +243,14 @@
   border: var(--stroke-w) solid var(--stroke-primary);
   border-radius: 50%;
   color: var(--stroke-primary);
-  background: #e8f7ff;
+  background: #ffffff;
   transition:
     transform 160ms ease,
     background 160ms ease;
 }
 
 .circle-button:hover {
-  background: #f4fbff;
+  background: #e8edf1;
   transform: translateY(-1px);
 }
 
@@ -279,7 +279,7 @@
 }
 
 .caption {
-  color: #123f4a;
+  color: #214e73;
   width: 100%;
   margin-top: 6px;
   font-size: 18px;
@@ -356,7 +356,7 @@
   border: var(--stroke-w) solid var(--stroke-primary);
   border-radius: 50%;
   color: var(--measure-color);
-  background: #e8f7ff;
+  background: #ffffff;
   transition:
     color 200ms ease,
     background 200ms ease,
@@ -381,7 +381,7 @@
   padding: 8px;
   border: var(--stroke-w) solid var(--stroke-primary);
   border-radius: 16px;
-  background: #e8f7ff;
+  background: #ffffff;
 }
 
 .option-row {
@@ -391,7 +391,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 8px;
-  color: #123f4a;
+  color: #214e73;
   font-size: 15px;
   font-weight: 600;
   text-align: left;
@@ -399,18 +399,18 @@
 }
 
 .action-row:hover {
-  background: #e8f7ff;
+  background: #e8edf1;
 }
 
 .option-divider {
   height: 1px;
   margin: 4px 8px 8px;
-  background: #d5dee2;
+  background: #d6dfe6;
 }
 
 .option-label {
   padding: 2px 8px 0;
-  color: #3f5666;
+  color: #607585;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -423,7 +423,7 @@
   height: 26px;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: #8e97ae;
+  background: #607585;
   transition: background 180ms ease;
 }
 
@@ -434,13 +434,13 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #e8f7ff;
+  background: #ffffff;
   box-shadow: none;
   transition: transform 180ms ease;
 }
 
 .switch.on {
-  background: #123f4a;
+  background: #214e73;
 }
 
 .switch.on span {
@@ -457,8 +457,8 @@
   min-height: 56px;
   border: var(--stroke-w) solid var(--stroke-primary);
   border-radius: var(--radius-md);
-  color: #123f4a;
-  background: rgb(232 247 255 / 78%);
+  color: #ffffff;
+  background: #214e73;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 17px;
@@ -469,7 +469,7 @@
 }
 
 .primary-button:hover {
-  background: rgb(244 251 255 / 86%);
+  background: #1a4162;
   transform: translateY(-2px);
 }
 
@@ -518,7 +518,7 @@
 .action-screen {
   min-height: 100%;
   overflow-y: auto;
-  background: radial-gradient(circle at 90% 10%, rgb(91 155 197 / 30%), transparent 35%), #e8f7ff;
+  background: #f4f7f9;
 }
 
 .action-screen header {
@@ -536,7 +536,7 @@
 }
 
 .eyebrow {
-  color: #3f5666;
+  color: #607585;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -553,7 +553,7 @@
 
 .action-content > p:not(.eyebrow) {
   margin: 18px 0 32px;
-  color: #3f5666;
+  color: #607585;
   font-size: 16px;
   line-height: 24px;
 }
@@ -562,11 +562,11 @@
   display: flex;
   gap: 16px;
   padding: 20px 0;
-  border-top: 1px solid #b7c4ca;
+  border-top: 1px solid #d6dfe6;
 }
 
 .action-content article > span {
-  color: #1f73bd;
+  color: #214e73;
   font-family: "Rubik", sans-serif;
   font-size: 26px;
   font-weight: 800;
@@ -579,7 +579,7 @@
 
 .action-content article p {
   margin-top: 4px;
-  color: #3f5666;
+  color: #607585;
   font-size: 14px;
   line-height: 20px;
 }
@@ -693,10 +693,10 @@
   justify-content: center;
   gap: 6px;
   padding: 6px 10px;
-  border: 1.5px solid rgb(18 63 74 / 60%);
+  border: 1.5px solid rgb(33 78 115 / 60%);
   border-radius: 24px;
-  color: #123f4a;
-  background: rgb(232 247 255 / 60%);
+  color: #214e73;
+  background: #ffffff;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font-size: 14px;
@@ -712,7 +712,7 @@
 
 .secondary-button svg {
   flex: 0 0 auto;
-  color: #2b5560;
+  color: #607585;
 }
 
 @media (max-width: 389px) {

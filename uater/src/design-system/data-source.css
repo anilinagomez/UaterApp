@@ -1,0 +1,5 @@
+/* Source Metadata Pill: one line, hugs content, 36 px high. Narrow screens: 14 px text, then 10 px padding. Never wraps. */
+.ds-source { margin:0; display:inline-flex; align-items:center; justify-content:center; gap:7px; width:max-content; max-width:100%; height:36px; box-sizing:border-box; padding:0 14px; border-radius:var(--radius-pill); background:rgb(244 247 249 / 94%); color:var(--teal); font:600 15px/20px "Figtree",sans-serif; white-space:nowrap; }
+.ds-source span { display:inline-block; white-space:nowrap; }
+@media (max-width: 379px) { .ds-source { font-size:14px; padding:0 12px; gap:6px; } }
+@media (max-width: 339px) { .ds-source { padding:0 10px; } }

@@ -48,7 +48,7 @@ const measures: Record<
   rain: {
     label: "Rainfall",
     value: 58,
-    color: "#23749F",
+    color: "var(--text-rain)",
     caption: "of typical rainfall · last 30 days",
     explanation: "Less rain than usual may mean rivers and groundwater get less refilling.",
     offset: 0,
@@ -56,7 +56,7 @@ const measures: Record<
   river: {
     label: "River flow",
     value: 40,
-    color: "#0E5A78",
+    color: "var(--text-river)",
     caption: "of typical river flow",
     explanation:
       "When river flow is below typical, less water may be available for river habitat and local water supplies.",
@@ -65,7 +65,7 @@ const measures: Record<
   ground: {
     label: "Groundwater",
     value: 72,
-    color: "#9C3F12",
+    color: "var(--text-ground)",
     caption: "of typical groundwater level",
     explanation:
       "When groundwater is below typical, the water table sits farther below the surface, which can leave less water to feed rivers and wells.",
@@ -108,27 +108,37 @@ function Switch({
   );
 }
 
-const pillHeight = 34;
+const pillHeight = 28;
 
 function comparisonPillWidth(label: string) {
   return Math.max(100, label.length * 5.6 + 26);
 }
 
-function Pill({ x, y, children }: { x: number; y: number; children: string }) {
+/* Data annotation (not a control): compact rounded rectangle, label in medium weight, value emphasised. */
+function Pill({ x, y, children, variant = "typical", tone = "river" }: { x: number; y: number; children: string; variant?: "typical" | "current"; tone?: Measure }) {
   const width = comparisonPillWidth(children);
+  const [label, value] = children.split(" · ");
+  const current = variant === "current";
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect width={width} height={pillHeight} rx={pillHeight / 2} fill="#E8F7FF" stroke="var(--stroke-primary)" strokeWidth="2.5" />
+    <g transform={`translate(${x} ${y})`} className={`annot annot-${variant}`}>
+      <rect
+        width={width}
+        height={pillHeight}
+        rx="9"
+        fill={current ? `var(--text-${tone})` : "var(--bg-sky, #F4F7F9)"}
+        stroke={current ? "none" : "#D6DFE6"}
+        strokeWidth="1"
+      />
       <text
         x={width / 2}
         y={pillHeight / 2}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="#123F4A"
+        fill={current ? "#FFFFFF" : "#214E73"}
         fontSize="11"
-        fontWeight="700"
+        fontWeight="500"
       >
-        {children}
+        {value ? <>{label} · <tspan fontWeight="700">{value}</tspan></> : label}
       </text>
     </g>
   );
@@ -169,6 +179,19 @@ function NormalizedComparison({
   const currentPillWidth = comparisonPillWidth(currentLabel);
   const currentPillX = 300 - currentPillWidth;
   const currentAnchorX = currentPillX + currentPillWidth / 2;
+  // Keep the two annotations from overlapping when their levels are close: the typical label stays on its level,
+  // the current label moves up (or down) clear of it. The dot still marks the exact level.
+  const typicalW = comparisonPillWidth(referenceLabel);
+  const typTop = baselineY - pillHeight / 2;
+  const gap = 4;
+  let currentTop = currentY - 10 - pillHeight;
+  let below = false;
+  const xOverlap = 16 + typicalW + gap > currentPillX;
+  if (xOverlap && currentTop < typTop + pillHeight + gap && currentTop + pillHeight > typTop - gap) {
+    if (currentY <= baselineY) currentTop = typTop - gap - pillHeight;
+    else { below = true; currentTop = currentY + 10; }
+  }
+  const connectorFrom = below ? currentTop : currentTop + pillHeight;
 
   return (
     <g>
@@ -185,14 +208,11 @@ function NormalizedComparison({
           );
         })}
       </g>
-      <path d={`M0 ${baselineY}H390`} stroke={measure === "ground" ? "#2F8FB5" : "var(--stroke-primary)"} strokeWidth={measure === "ground" ? 2 : 2.5} strokeDasharray="7 7" opacity={measure === "ground" ? 0.85 : 1} />
-      <Pill x={16} y={baselineY - pillHeight / 2}>
-        {referenceLabel}
-      </Pill>
+      <path d={`M0 ${baselineY}H390`} stroke={measure === "ground" ? "#2F8FB5" : "var(--ill-line)"} strokeWidth={measure === "ground" ? 2 : 2.5} strokeDasharray="7 7" opacity={measure === "ground" ? 0.85 : 1} />
       <path
-        d={`M${currentAnchorX} ${currentY - 10}V${currentY}`}
+        d={`M${currentAnchorX} ${connectorFrom}V${currentY}`}
         fill="none"
-        stroke="var(--stroke-primary)"
+        stroke="var(--ill-line)"
         strokeWidth="2"
       />
       <circle
@@ -200,11 +220,14 @@ function NormalizedComparison({
         cy={currentY}
         r="3.5"
         fill="#E8F7FF"
-        stroke="var(--stroke-primary)"
+        stroke="var(--ill-line)"
         strokeWidth="2"
       />
-      <Pill x={currentPillX} y={currentY - 10 - pillHeight}>
+      <Pill x={currentPillX} y={currentTop} variant="current" tone={measure}>
         {currentLabel}
+      </Pill>
+      <Pill x={16} y={baselineY - pillHeight / 2}>
+        {referenceLabel}
       </Pill>
     </g>
   );
@@ -405,7 +428,7 @@ function RiverScene({
           <path d="M-10 0C30 -4 60 3 110 -1S190 4 240 0S330 -3 400 1" fill="none" stroke="#2878B3" strokeWidth="3.5" strokeLinecap="round" />
         </g>
         <g id="Monitoring well" opacity={measure === "ground" ? 1 : 0} style={{ transition: "opacity .5s linear" }}>
-          <rect x="30" y="914" width="12" height={Math.max(20, groundSurface + 70 - 914)} rx="3" fill="#E8F7FF" stroke="var(--stroke-primary)" strokeWidth="2.5" />
+          <rect x="30" y="914" width="12" height={Math.max(20, groundSurface + 70 - 914)} rx="3" fill="#E8F7FF" stroke="var(--ill-line)" strokeWidth="2.5" />
           <rect x="33" y={groundSurface} width="6" height="70" fill="#2878B3" opacity=".85" />
           <text x="36" y="908" textAnchor="middle" fontSize="10" fontWeight="800" fill="#123F4A">Well</text>
         </g>
@@ -790,8 +813,8 @@ function App({ initialMeasure = "river", onViewMap, onDetails, onMeasureChange, 
               className={measure === item ? "active" : ""}
               style={
                 {
-                  "--measure-color": `var(--cond-${item})`,
-                  "--measure-on": item === "rain" ? "var(--on-cond-rain)" : "#fff",
+                  "--measure-color": `var(--text-${item})`,
+                  "--measure-on": "#fff",
                 } as React.CSSProperties
               }
               onClick={() => selectMeasure(item)}

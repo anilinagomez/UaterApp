@@ -1,0 +1,118 @@
+/* Uater palette (light, cool, organic). Applied to every screen inside .x-app.
+   The approved Today screen renders outside .x-app and keeps the original :root tokens, so it is unchanged. */
+:root, .x-app {
+  /* Master palette */
+  --uw-dark-blue: #214E73; --uw-river: #4F84B7; --uw-rain: #6BB6E3; --uw-sand: #F1C46B; --uw-orange: #E58734;
+  --uw-earth: #87624F; --uw-purple: #7F72B8; --uw-green: #63916B; --uw-sky-gray: #F4F7F9;
+  /* Neutral surfaces and typography */
+  --bg: #F4F7F9; --surface-white: #FFFFFF; --inactive: #E8EDF1; --line: #D6DFE6; --text-secondary: #607585; --text-primary: #214E73; --text-inverse: #FFFFFF;
+  /* Semantic sets: light surface / primary / dark accessible foreground */
+  --river-surface: #DCE8F3; --river-primary: #4F84B7; --river-fg: #214E73; --river-stroke: #315F8F;
+  --rain-surface: #DFF0FA;  --rain-primary: #6BB6E3;  --rain-fg: #276F99;  --rain-stroke: #3A95CC;
+  --ground-surface: #EFE6E0; --ground-primary: #87624F; --ground-fg: #654535; --ground-stroke: #87624F;
+  --demand-surface: #FBEADB; --demand-primary: #E58734; --demand-fg: #A65315; --demand-stroke: #CC6F1F;
+  --quality-surface: #EDE9F6; --quality-primary: #7F72B8; --quality-fg: #59468F; --quality-stroke: #7F72B8;
+  --eco-surface: #E3EEE4; --eco-primary: #63916B; --eco-fg: #396943;
+  --hl-surface: #FBF1D9; --hl-primary: #F1C46B; --hl-fg: #876019;
+  /* Environmental status: kept apart from the water-use orange */
+  --status-below: #9A5208; --status-ok: #396943;
+
+  /* Map onto the shared token names so every component inherits the palette */
+  --paper: var(--bg); --card: var(--surface-white);
+  --stroke-primary: var(--text-primary); --ink: var(--text-primary); --teal: var(--text-primary); --teal-soft: var(--text-secondary);
+  --river: var(--river-primary); --rain: var(--rain-primary); --ground: var(--ground-primary);
+  --sand: var(--hl-primary); --ochre: var(--hl-primary);
+  --success: var(--status-ok); --warning: var(--status-below);
+  --cond-river: var(--river-primary); --cond-rain: var(--rain-primary); --cond-ground: var(--ground-primary); --cond-demand: var(--demand-primary); --cond-quality: var(--quality-primary);
+  --text-river: var(--river-fg); --text-rain: var(--rain-fg); --text-ground: var(--ground-fg); --text-demand: var(--demand-fg); --text-quality: var(--quality-fg);
+  --surface: var(--surface-white); --hair: var(--line); --track: var(--inactive);
+  --tint-river: var(--river-surface); --tint-rain: var(--rain-surface); --tint-ground: var(--ground-surface); --tint-demand: var(--demand-surface); --tint-quality: var(--quality-surface);
+
+  /* Charts: accessible stroke variants, neutral grid and axes */
+  --chart-surface: var(--bg);
+  --chart-series-primary: var(--river-stroke); --chart-series-primary-fill: var(--river-surface);
+  --chart-series-rain: var(--rain-stroke); --chart-series-groundwater: var(--ground-stroke);
+  --chart-series-secondary: var(--demand-stroke); --chart-comparison: var(--demand-stroke);
+  --chart-reference: #607585; --chart-reference-dark: var(--text-primary);
+  --chart-range: rgb(79 132 183 / 12%); --chart-selected: var(--text-primary);
+  --chart-grid: var(--line); --chart-grid-major: var(--line); --chart-grid-minor: rgb(214 223 230 / 55%); --chart-axis-text: var(--text-secondary);
+
+  color: var(--text-primary);
+}
+.x-app { background: var(--bg); background-blend-mode: normal; }
+
+/* Condition controls: selected = accessible dark variant with white text; unselected = light surface with dark foreground */
+[data-cond="river"] { --c: var(--river-fg); --on: #fff; }
+[data-cond="rain"] { --c: var(--rain-fg); --on: #fff; }
+[data-cond="ground"] { --c: var(--ground-fg); --on: #fff; }
+[data-cond="demand"] { --c: var(--demand-fg); --on: #fff; }
+[data-cond="quality"] { --c: var(--quality-fg); --on: #fff; }
+
+/* Metric cards: light surface, dark foreground for name, value and unit */
+.x-app .ch-tone-primary { color: var(--river-fg); } .x-app .ch-tone-primary span, .x-app .ch-tone-primary b, .x-app .ch-tone-primary small { color: var(--river-fg); }
+.x-app .ch-tone-rain span, .x-app .ch-tone-rain b, .x-app .ch-tone-rain small { color: var(--rain-fg); }
+.x-app .ch-tone-earth span, .x-app .ch-tone-earth b, .x-app .ch-tone-earth small { color: var(--ground-fg); }
+.x-app .ch-tone-secondary span, .x-app .ch-tone-comparison span, .x-app .ch-tone-secondary b, .x-app .ch-tone-comparison b, .x-app .ch-tone-secondary small, .x-app .ch-tone-comparison small { color: var(--demand-fg); }
+.x-app .ch-tone-quality { background: var(--quality-surface); } .x-app .ch-tone-quality span, .x-app .ch-tone-quality b, .x-app .ch-tone-quality small { color: var(--quality-fg); }
+.x-app .ch-metric { border: 0; box-shadow: none; }
+
+/* How conditions connect: semantic surface and foreground per card; the active card uses the dark variant */
+.x-app .cc-mark[data-cond="river"] { background: var(--river-surface); } .x-app .cc-mark[data-cond="river"] span, .x-app .cc-mark[data-cond="river"] b, .x-app .cc-mark[data-cond="river"] small { color: var(--river-fg); }
+.x-app .cc-mark[data-cond="rain"] { background: var(--rain-surface); } .x-app .cc-mark[data-cond="rain"] span, .x-app .cc-mark[data-cond="rain"] b, .x-app .cc-mark[data-cond="rain"] small { color: var(--rain-fg); }
+.x-app .cc-mark[data-cond="ground"] { background: var(--ground-surface); } .x-app .cc-mark[data-cond="ground"] span, .x-app .cc-mark[data-cond="ground"] b, .x-app .cc-mark[data-cond="ground"] small { color: var(--ground-fg); }
+.x-app .cc-mark[aria-current="true"] { background: var(--c); }
+.x-app .cc-mark[aria-current="true"] span, .x-app .cc-mark[aria-current="true"] b, .x-app .cc-mark[aria-current="true"] small { color: #fff; }
+
+/* Ecosystem and habitat content: botanical green */
+.x-app .rl, .x-app .lf { background: var(--eco-surface); border: 1px solid var(--line); color: var(--eco-fg); }
+.x-app .rl strong, .x-app .lf strong, .x-app .rl h3, .x-app .lf h3 { color: var(--eco-fg); }
+
+/* Floating neutrals */
+.x-app .x-period-sticky button::before { background: rgb(255 255 255 / 95%); }
+.x-app .ex-tabs .x-modes, .x-app .ex-pill, .x-app .ex-bar .x-viewtoggle { background: rgb(255 255 255 / 94%); }
+
+/* Shared navigation: Sky gray bar, dark blue active, secondary inactive, sand Contribute disc */
+.ds-nav { background: var(--bg); border-top-color: var(--line); }
+.ds-nav button, .ds-nav button span:last-child { color: var(--text-secondary); }
+.ds-nav button.active, .ds-nav button.active span:last-child { color: var(--text-primary); }
+.ds-nav button.active::before { background: var(--text-primary); }
+.ds-nav button.central.active .ds-disc { outline-color: var(--text-primary); }
+.ds-nav button.central .ds-disc, .ds-nav button.central .ds-disc svg { color: var(--text-primary); }
+.ds-disc { background: var(--hl-primary); border-color: var(--text-primary); }
+
+/* Today and shared glyph accents use the dark brand blue */
+.wj-today-icon, .wc-icon { color: var(--text-primary); }
+
+/* ================= Today: modern interface over the illustration =================
+   Scoped to the Today screen. The measure rail (.measure-rail) and the illustration are not touched. */
+.phone:not(.action-screen) .wc-today, .phone:not(.action-screen) .wj-today {
+  border: 1px solid var(--line); border-radius: 16px; background: var(--surface-white); color: var(--text-primary);
+  box-shadow: 0 1px 3px rgb(33 78 115 / 10%);
+}
+.phone:not(.action-screen) .wc-head > span.wc-icon, .phone:not(.action-screen) .wj-today-icon {
+  border: 0; border-radius: 10px; background: var(--river-surface); color: var(--text-primary);
+}
+.phone:not(.action-screen) .wc-head > .wc-text strong, .phone:not(.action-screen) .wj-today-text strong { font-weight: 600; color: var(--text-primary); }
+.phone:not(.action-screen) .wc-head > .wc-text small, .phone:not(.action-screen) .wj-today-text small { font-weight: 500; color: var(--text-secondary); }
+.phone:not(.action-screen) .wc-today .wc-links strong, .phone:not(.action-screen) .wc-today .wc-links button { font-weight: 600; }
+
+/* Status badge: light semantic surface, medium weight, small arrow for below typical */
+.phone .status-chip { border: 0; border-radius: 8px; padding: 1px 12px; font-weight: 600; gap: 6px; }
+.phone .status-chip.ds-status-below { background: var(--demand-surface); color: var(--demand-fg); }
+.phone .status-chip.ds-status-below::before { content: "\2193"; font-weight: 700; }
+.phone .status-chip.ds-status-typical { background: var(--eco-surface); color: var(--eco-fg); }
+.phone .status-chip.ds-status-typical::before { content: "\2713"; font-weight: 700; }
+
+/* Actions and learning, options button: neutral filled surface, no heavy outline */
+.phone .top-header .ds-actions-btn, .phone .circle-button {
+  border: 0; background: var(--surface-white); color: var(--text-primary); box-shadow: 0 1px 3px rgb(33 78 115 / 14%);
+}
+.phone .top-header .ds-actions-btn:hover, .phone .circle-button:hover { background: var(--inactive); }
+
+/* Data source label: secondary, compact, neutral */
+.phone .ds-source { border: 1px solid var(--line); border-radius: 10px; background: rgb(255 255 255 / 92%); color: var(--text-secondary); font-weight: 500; }
+
+/* Bottom navigation: hairline top edge, soft Contribute disc */
+.ds-nav { border-top-width: 1px; }
+.ds-disc { border: 0; box-shadow: 0 2px 6px rgb(33 78 115 / 20%); }
+.ds-nav button.central.active .ds-disc { outline-width: 2px; }

@@ -11,4 +11,4 @@
 .pj-card h3 { font:800 18px/24px "Rubik",sans-serif; color:var(--teal); margin:0; }
 .pj-chips { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
 .pj-summary { margin:0; font:500 15px/22px "Figtree",sans-serif; color:var(--ink); }
-.pj-link { align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:6px; font:800 15px/20px "Figtree",sans-serif; color:var(--river); }
+.pj-link { align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:6px; font:700 15px/20px "Figtree",sans-serif; color:var(--river); }

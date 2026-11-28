@@ -59,7 +59,7 @@ export function TypicalLabel({ text = "Typical (100%)", y, xMin, xMax, yMin, lin
   return (
     <g id="Typical label">
       <rect x={pos.x} y={pos.y} width={wd} height={ht} rx="5" fill="var(--chart-surface)" fillOpacity=".92" />
-      <text x={pos.x + wd / 2} y={pos.y + 14} textAnchor="middle" fontSize="12" fontWeight="700" fill="#5F7078">{text}</text>
+      <text x={pos.x + wd / 2} y={pos.y + 14} textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--teal-soft)">{text}</text>
     </g>
   );
 }
@@ -67,6 +67,8 @@ export function TypicalLabel({ text = "Typical (100%)", y, xMin, xMax, yMin, lin
 /** Y-axis reference marker for "Compared with typical": a compact "Typical" pill in the axis gutter at exactly 100%,
  *  with the dashed reference line starting from it. It replaces the plain 100% tick and any floating label, and never moves with the selected date. */
 export const TYPICAL_GUTTER = 56;
+/** Shared plot margins: just enough for the numbers, same on every chart. Labels sit 5 px from their axis. */
+export const GUTTER_L = 34, GUTTER_R = 14, GUTTER_R_DUAL = 34;
 export function TypicalMarker({ y, L }: { y: number; L: number }) {
   const wd = 52, ht = 28; // same height as the selected-date pill
   return (
@@ -75,6 +77,22 @@ export function TypicalMarker({ y, L }: { y: number; L: number }) {
       <rect x={0.75} y={y - ht / 2} width={wd - 1.5} height={ht} rx={ht / 2} fill="var(--chart-surface)" stroke={ct.reference} strokeWidth="1.5" />
       <text x={wd / 2} y={y + 4.5} textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--teal)">Typical</text>
     </g>
+  );
+}
+
+/** Full measurement units and accessible condition text colours, shared by every Actual-values plot header. */
+export const UNIT_FULL = { river: "Cubic feet per second", rain: "Inches", ground: "Feet below ground", demand: "Cubic feet per second" } as const;
+export const COND_TEXT = { river: "var(--text-river)", rain: "var(--text-rain)", ground: "var(--text-ground)", demand: "var(--text-demand)" } as const;
+export const condKeyOf = (label: string) => (/rain/i.test(label) ? "rain" : /ground/i.test(label) ? "ground" : /water use|municipal/i.test(label) ? "demand" : "river") as keyof typeof UNIT_FULL;
+export const UNIT_SHORT = { river: "cfs", rain: "in", ground: "ft", demand: "cfs" } as const;
+/** One-line header above a plotting area: "Name (unit)" in the condition colour. Several names share one unit. */
+export function PlotHeader({ x, y, anchor = "start", names, unit }: { x: number; y: number; anchor?: "start" | "end"; names: { name: string; color: string }[]; unit: string }) {
+  const unitFill = names.length === 1 ? names[0].color : "var(--teal-soft)";
+  return (
+    <text id="Plot header" x={x} y={y} textAnchor={anchor} fontSize="14">
+      {names.map((n, k) => (<tspan key={n.name} fill={n.color} fontWeight="600" dx={k ? 8 : 0}>{n.name}</tspan>))}
+      <tspan fill={unitFill} fontSize="12" fontWeight="400" dx="4">({unit})</tspan>
+    </text>
   );
 }
 
@@ -152,10 +170,18 @@ export const niceMax = (v: number) => { const p = 10 ** Math.floor(Math.log10(v)
 /* ---------- Components ---------- */
 /** Chart / Header: the question, plus one short comparison statement. */
 export function ChartHeader({ title, subtitle, as: Tag = "h3" }: { title?: string; subtitle?: string; as?: "h2" | "h3" }) {
+  const [open, setOpen] = useState(false);
+  if (!title && !subtitle) return null;
+  // With a title, the scale and unit statement lives in a small info tip; without one it stays inline.
   return (
     <div className="ch-header">
-      {title && <Tag className="ch-title">{title}</Tag>}
-      {subtitle && <p className="ch-sub">{subtitle}</p>}
+      {title && (
+        <div className="ch-title-row">
+          <Tag className="ch-title">{title}</Tag>
+          {subtitle && <button className="ch-info" aria-expanded={open} aria-label="About this chart: units and scale" onClick={() => setOpen((o) => !o)}><Icon name="info" size={16} /></button>}
+        </div>
+      )}
+      {subtitle && (!title || open) && <p className="ch-sub" role={title ? "note" : undefined}>{subtitle}</p>}
     </div>
   );
 }
@@ -177,6 +203,15 @@ export function SegmentedControl<T extends string>({ label, value, options, onCh
   );
 }
 
+/** Compared with typical | Actual values, full width. The scale statement lives in "How this comparison works". */
+export function ModeControl({ value, onChange }: { value: "norm" | "actual"; onChange: (v: "norm" | "actual") => void }) {
+  return (
+    <div className="ch-modes">
+      <SegmentedControl label="Scale" value={value} onChange={onChange} options={[{ id: "norm", label: "Compared with typical" }, { id: "actual", label: "Actual values" }]} />
+    </div>
+  );
+}
+
 /** Chart / Card: the single chart surface. Dimensions never change when a date is selected. */
 export function ChartCard({ children, loading, innerRef }: { children: ReactNode; loading?: boolean; innerRef?: RefObject<HTMLDivElement | null> }) {
   return <div ref={innerRef} className={`ch-card ${loading ? "ch-loading" : ""}`}>{children}</div>;
@@ -191,7 +226,7 @@ function statusPill(text: string): ReactNode {
   return <span className={`x-chip ${below ? "x-chip-warn" : "x-chip-ok"}`}>{text}</span>;
 }
 /** Chart / Selected date summary: the one place that shows exact values for the selected date. */
-export function SelectedSummary({ date, items, note }: { date: string; items: SummaryItem[]; note?: ReactNode }) {
+export function SelectedSummary({ date, items, note, reserveNote = 0 }: { date: string; items: SummaryItem[]; note?: ReactNode; reserveNote?: number }) {
   return (
     <section className="ch-summary" aria-label="Selected date values">
       <div className="ch-summary-row">
@@ -200,13 +235,12 @@ export function SelectedSummary({ date, items, note }: { date: string; items: Su
           {items.map((m) => (
             <div key={m.label} className={`ch-metric ch-tone-${m.tone ?? "neutral"} ${m.missing ? "ch-missing" : ""}`}>
               <span>{m.label}</span>
-              <b>{m.value}</b>
-              {m.unit && !m.missing && <small>{m.unit}</small>}
+              <span className="ch-value-line"><b>{m.value}</b><small>{m.unit && !m.missing ? m.unit : "\u00a0"}</small></span>
             </div>
           ))}
         </div>
       </div>
-      {note && <p className="ch-summary-note">{typeof note === "string" ? statusPill(note) : note}</p>}
+      {(note || reserveNote > 0) && <p className="ch-summary-note" style={reserveNote ? { minHeight: reserveNote } : undefined}>{note ? (typeof note === "string" ? statusPill(note) : note) : null}</p>}
     </section>
   );
 }
@@ -270,7 +304,7 @@ export function ChartGrid({ ticks, y, x1, x2 }: { ticks: number[]; y: (v: number
 export function YAxisLabels({ ticks, y, x, side = "left", fmt = (v: number) => String(v), color = ct.axis, id, edge }: { ticks: number[]; y: (v: number) => number; x: number; side?: "left" | "right"; fmt?: (v: number) => string; color?: string; id?: string; edge?: number }) {
   return (
     <g id={id ?? `Y axis / ${side}`}>
-      {ticks.map((t) => <text key={t} x={edge !== undefined ? edge : side === "left" ? x - 8 : x + 8} y={y(t) + 4} textAnchor={edge !== undefined ? "start" : side === "left" ? "end" : "start"} fontSize="12" fontWeight="600" fill={color}>{fmt(t)}</text>)}
+      {ticks.map((t) => <text key={t} x={side === "left" ? x - 5 : x + 5} y={y(t) + 4} textAnchor={side === "left" ? "end" : "start"} fontSize="12" fontWeight="600" fill={color}>{fmt(t)}</text>)}
     </g>
   );
 }
@@ -296,7 +330,7 @@ export function DateCursor({ x, top, bottom, chip, bounds }: { x: number; top: n
   return (
     <g id="Date cursor">
       <path d={`M${x} ${top}V${bottom}`} stroke={ct.selected} strokeWidth={ct.guide} />
-      {chip && (<><rect x={cx - half} y={base - 19} width="68" height="28" rx="14" fill="#FBE8A6" stroke={ct.selected} strokeWidth="2" /><text x={cx} y={base} textAnchor="middle" fontSize="14" fontWeight="700" fill={ct.selected}>{chip.label}</text></>)}
+      {chip && (<><rect x={cx - half} y={base - 19} width="68" height="28" rx="14" fill="var(--sand, #FBE8A6)" stroke={ct.selected} strokeWidth="2" /><text x={cx} y={base} textAnchor="middle" fontSize="14" fontWeight="700" fill={ct.selected}>{chip.label}</text></>)}
     </g>
   );
 }
@@ -329,7 +363,7 @@ export function useChartSize(): ChartSize {
 export function ChartShell(p: {
   title?: string; subtitle?: string; titleAs?: "h2" | "h3"; period?: ReactNode; controls?: ReactNode;
   plot?: ReactNode; summary?: ReactNode; takeaway?: ReactNode; hint?: ReactNode; legend?: ReactNode; options?: ReactNode; actions?: ReactNode; footer?: ReactNode;
-  state?: ChartState; context?: ChartContext; emptyTitle?: string; emptyBody?: ReactNode; onRetry?: () => void;
+  state?: ChartState; context?: ChartContext; emptyTitle?: string; emptyBody?: ReactNode; onRetry?: () => void; scaleNote?: string;
 }) {
   const size = useChartSize();
   const state = p.state ?? "default";
@@ -340,7 +374,7 @@ export function ChartShell(p: {
       {p.controls}
       {state === "default" && (
         <>
-          <div className="ch-main">{p.plot}{p.summary}</div>
+          <div className="ch-main">{p.summary}{p.plot}</div>
           {p.takeaway}{p.hint}{p.legend}{p.options}{p.actions}
         </>
       )}
@@ -348,6 +382,12 @@ export function ChartShell(p: {
       {(state === "empty" || state === "nodata") && <ChartEmpty title={p.emptyTitle ?? (state === "nodata" ? "No data available" : "Not enough data")}>{p.emptyBody}</ChartEmpty>}
       {state === "error" && (
         <div className="ch-errorcard" role="alert"><strong>We couldn’t load this information</strong><p>Check your connection and try again.</p>{p.onRetry && <button className="x-btn" onClick={p.onRetry}>Try again</button>}</div>
+      )}
+      {p.scaleNote && (
+        <details className="x-disclosure">
+          <summary><span>How this comparison works</span><Icon name="down" size={20} /></summary>
+          <div className="x-disclosure-body"><p>{p.scaleNote}</p></div>
+        </details>
       )}
       {p.footer}
     </section>

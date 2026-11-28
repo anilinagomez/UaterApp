@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uater: editorial compositions</title>
+<style>
+body{margin:0;padding:24px;background:#f4f8fa;color:#123f4a;font:15px/22px system-ui,sans-serif}h1{font:700 26px/32px system-ui;margin:0 0 4px}h2{font:700 18px/24px system-ui;margin:32px 0 4px}p.n{margin:0 0 16px;max-width:760px;color:#2b5560}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.col h3{margin:0 0 8px;font:700 12px/16px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#2b5560}
+.ph{width:360px;max-width:100%;background:#cfe8f5;border:2px solid #123f4a;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.scene{height:120px;border-radius:20px;background:linear-gradient(#9ecbe6,#cfe8f5)}
+.box{border:2.5px solid #123f4a;border-radius:14px;background:#e8f7ff;padding:10px 12px;font:800 15px/20px system-ui}
+.big{font:800 52px/54px system-ui;color:#0e5a78;margin:0}.head{font:700 26px/32px system-ui;margin:0}.head b{color:#0e5a78}
+.by{display:inline-block;padding:4px 14px;border-radius:999px;border:2px solid #123f4a;font:600 14px/20px system-ui;background:#e8f7ff;align-self:flex-start}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:#fdecd2;color:#8a4b00;font:600 14px/20px system-ui;align-self:flex-start}
+.row2{padding-top:12px;border-top:1.5px solid rgb(18 63 74/18%);font:600 15px/20px system-ui}.row2 small{color:#2b5560;font-weight:500}
+.chain{display:flex;align-items:center;gap:6px}.mk{flex:1;border-radius:10px;padding:6px 8px;font:600 12px/16px system-ui;border:2px solid;background:#e8f7ff}
+.cap{font-size:13px;color:#2b5560;max-width:360px;margin-top:8px}.ph.s p{margin:0}
+.take{font:700 20px/26px system-ui}
+.dim{color:#2b5560;font:500 14px/20px system-ui}
+</style></head><body>
+<h1>Uater: editorial compositions (proposals)</h1>
+<p class="n">Layout studies only. Numbers shown are layout placeholders, not data. Nothing here is implemented, and no approved screen is changed. See <code>docs/EDITORIAL-AUDIT.md</code>.</p>
+
+<h2>R1. Today: headline first</h2>
+<div class="row">
+ <div class="col"><h3>Before (structure)</h3><div class="ph"><div class="scene"></div><p class="big">52%</p><span class="chip">Below typical</span><span class="by">USGS · station · date</span><div class="box">What changed?</div><div class="box">Water Journey</div></div><p class="cap">Value and two same-weight cards compete.</p></div>
+ <div class="col"><h3>Proposed</h3><div class="ph"><div class="scene"></div><p class="head">The river is at <b>52% of typical</b> today.</p><span class="chip">Below typical</span><span class="by">USGS · station · date</span><div class="row2">What changed? <small>Is it getting better or worse?</small></div><div class="row2">Water Journey <small>How does the whole system work?</small></div></div><p class="cap">One sentence built from the existing value and status; the byline is the existing source pill; both paths stay one tap away.</p></div>
+</div>
+
+<h2>R8. Condition chain strip</h2>
+<div class="row"><div class="col"><h3>Proposed (optional strip)</h3><div class="ph"><div class="chain"><div class="mk" style="border-color:#4fa3d1">Rainfall<br><b>status</b></div><span>→</span><div class="mk" style="border-color:#8e4a2a">Groundwater<br><b>status</b></div><span>→</span><div class="mk" style="border-color:#0e5a78">River flow<br><b>status</b></div></div></div><p class="cap">Each mark shows the existing real value and status for that condition and opens its screen. It explains the relationship the app is about without adding data.</p></div></div>
+
+<h2>R2. Technical Details: pacing</h2>
+<div class="row">
+ <div class="col"><h3>Before</h3><div class="ph s"><div class="box">Selected values</div><div class="box">Chart</div><div class="box">Chart takeaway</div><div class="box">Why it matters</div><div class="box">Accordions</div><div class="box">Data source</div></div><p class="cap">Equal weight throughout.</p></div>
+ <div class="col"><h3>Proposed</h3><div class="ph s"><div class="box">Selected values</div><div class="box">Chart</div><p class="take">River flow stayed below typical.</p><p class="dim">These trends occur at the same time but do not show cause and effect.</p><div class="row2">Why it matters</div><div class="row2">How this comparison works ▾</div><div class="row2">Evidence &amp; methodology ▾</div><div class="row2 dim">Data source</div></div><p class="cap">Two moments of emphasis (values, takeaway); the rest steps down in scale and tone.</p></div>
+</div>
+</body></html>
